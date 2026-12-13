@@ -36,7 +36,7 @@ ADR-0001 niyet tabanlı girdi ve girdiden bağımsız simülasyonu belirledi. Bu
 5. **Sunum:** 3B sahne (`ArenaView`), simülasyon durumunu okur: x→X, derinlik y→Z, yükseklik z→Y, ölçek 0,01. Şimdilik kutu ve silindirlerden yer tutucular. Tripo modelleri gelince yalnızca `ArenaView` içindeki görünüm oluşturma değişir.
 6. **Kamera:** ortografik, `keep_aspect = KEEP_WIDTH`. Görünür genişlik `CameraRules.visible_width_for_arena` ile arena ve kenar boşluğunun görünür alanın **%78**'ine sığacağı biçimde hesaplanır. Böylece her en-boy oranında arena sol %78'de kalır. Dikey görünür alan en-boy oranına göre değişir (21:9'da daha az).
 7. **Test:** GUT 9.6.1 (`addons/gut/`), `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit`. (9.7.x, Godot 4.6'da derlenmeyen API'ler kullandığı için seçilmedi.)
-8. **Oluşturma:** Android için `export_presets.cfg` (Android, arm64-v8a), mobil render için `gl_compatibility` (özellik etiketi `mobile`), masaüstü testte `mobile` yöntemi.
+8. **Oluşturma:** Android için export ön ayarı şablonu `tools/export_presets.android.example.cfg` (Android, arm64-v8a). Gerçek `export_presets.cfg` `.gitignore`'dadır (imza bilgisi içerebilir), mobil render için `gl_compatibility` (özellik etiketi `mobile`), masaüstü testte `mobile` yöntemi.
 
 ## Alternatives Considered
 
@@ -70,7 +70,7 @@ ADR-0001 niyet tabanlı girdi ve girdiden bağımsız simülasyonu belirledi. Bu
 ### Risks
 - **Enterpolasyon yok:** 60 Hz'in altında kare hızında görüntü titrek olabilir. Mitigasyon: cihazda ölçülür, gerekirse `ArenaView` önceki/şimdiki durum arasında enterpolasyon yapar.
 - **Ortografik kamera + derinlik şeritleri:** dikey olarak sıkışık görünebilir. Mitigasyon: kamera eğimi ve konumu cihazda ayarlanır, sim sayıları aynı kalır.
-- **Android export denenmedi:** `export_presets.cfg` elle yazıldı, şablon ve SDK yok. Mitigasyon: `docs/BUILD-AND-RUN.md` adımları, ilk dışa aktarmada düzeltilecek.
+- **Android export denenmedi:** Export şablonu elle yazıldı, şablon ve SDK yok. Mitigasyon: `docs/BUILD-AND-RUN.md` adımları, ilk dışa aktarmada düzeltilecek.
 - **GUT sürümü:** 4.6'ya uyumlu en yeni 9.6.1 seçildi, motor güncellenince yeniden doğrulanmalı.
 
 ## Performance Implications

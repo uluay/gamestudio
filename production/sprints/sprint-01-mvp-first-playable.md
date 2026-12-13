@@ -15,7 +15,7 @@ Cihazda oynanıp "dövüş eğlenceli mi, tuşlar rahat mı?" sorusuna cevap ver
 | 5 | Kamera kuralı, dokunmatik yerleşim (sistem 4, 1) | `camera_rules.gd`, `touch_layout.gd`, testleri |
 | 6 | Sunum: yer tutucu 3B arena, HUD, dokunmatik kontrol, ana sahne (sistem 21 minimum, 20 yer tutucu) | `src/gameplay/`, `src/ui/` |
 | 7 | GDD: `mvp-combat-core`, `hero-action-interface`, `data-config` | `design/gdd/` |
-| 8 | Android export ayarı (denenmedi) ve rehber | `export_presets.cfg`, `docs/BUILD-AND-RUN.md` |
+| 8 | Android export şablonu (denenmedi) ve rehber | `tools/export_presets.android.example.cfg`, `docs/BUILD-AND-RUN.md` |
 
 Test durumu: **60/60 geçiyor** (GUT 9.6.1, Godot 4.6 başsız).
 
@@ -24,7 +24,7 @@ Test durumu: **60/60 geçiyor** (GUT 9.6.1, Godot 4.6 başsız).
 |---|---|---|
 | A | Android export şablonlarını kur, APK üret, telefona yükle | Bu ortamda SDK/şablon yok, export denenemedi |
 | B | Cihazda 15 dk el testi: joystick, dash, tuş boyutları, kamera, Gergedan adaleti, savaş süresi | Dokunmatik "his" masa başında ölçülemez |
-| C | `export_presets.cfg` paket adını (`com.example.dortpence`) gerçek ada çevir | Yer tutucu |
+| C | Şablondaki paket adını (`com.example.dortpence`) gerçek ada çevir | Yer tutucu |
 | D | Orta segment cihazda kare hızı ölçümü (hedef 60 fps), sonucu ADR-0002'ye yaz | Performans bütçesi doğrulanmadı |
 
 ## Sonraki sprint adayları (Vertical Slice)
