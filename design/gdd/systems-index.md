@@ -18,27 +18,27 @@ Dört Pençe, Android için tek oyunculu 2.5D yana kaydırmalı beat 'em up'tır
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | Girdi (dokunmatik) | Core | MVP | Kısmen tasarlandı | design/gdd/touch-controls.md | — |
-| 2 | Kahraman eylem arayüzü (inferred) | Core | MVP | Not Started | — | — |
-| 3 | Veri yapılandırması (inferred) | Core | MVP | Not Started | — | — |
-| 4 | 2.5D hareket alanı ve kamera (inferred) | Core | MVP | Not Started | — | — |
+| 1 | Girdi (dokunmatik) | Core | MVP | Implemented (cihazda test edilmedi) | design/gdd/touch-controls.md, hero-action-interface.md | — |
+| 2 | Kahraman eylem arayüzü (inferred) | Core | MVP | Implemented | design/gdd/hero-action-interface.md | — |
+| 3 | Veri yapılandırması (inferred) | Core | MVP | Implemented | design/gdd/data-config.md | — |
+| 4 | 2.5D hareket alanı ve kamera (inferred) | Core | MVP | Implemented (sabit kamera) | design/gdd/mvp-combat-core.md 3.1 | — |
 | 5 | Kayıt/ilerleme (inferred) | Persistence | Alpha | Not Started | — | — |
-| 6 | Karakter hareketi (yürü, zıpla, dash) | Gameplay | MVP | Kısmen tasarlandı | design/gdd/touch-controls.md | 2, 4 |
-| 7 | Dövüş ve hasar | Gameplay | MVP | Not Started | — | 2, 3, 4, 6 |
-| 8 | Yakala/fırlat/eşya | Gameplay | MVP | Not Started | — | 6, 7 |
-| 9 | Özel hareketler | Gameplay | MVP | Kısmen tasarlandı | design/gdd/heroes.md | 7, 3 |
+| 6 | Karakter hareketi (yürü, zıpla, dash) | Gameplay | MVP | Implemented | design/gdd/mvp-combat-core.md 3.2 | 2, 4 |
+| 7 | Dövüş ve hasar | Gameplay | MVP | Implemented | design/gdd/mvp-combat-core.md 3.3 | 2, 3, 4, 6 |
+| 8 | Yakala/fırlat/eşya | Gameplay | MVP | Implemented | design/gdd/mvp-combat-core.md 3.4 | 6, 7 |
+| 9 | Özel hareketler | Gameplay | MVP | Implemented (yalnızca Bao) | design/gdd/mvp-combat-core.md 3.5 | 7, 3 |
 | 10 | Süper saldırı ve ortak çubuk | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/heroes.md | 7, 9, 3 |
 | 11 | Kahraman geçişi | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/heroes.md | 2, 13 |
-| 12 | Düşman yapay zekası | Gameplay | MVP | Kısmen tasarlandı | design/gdd/enemies.md | 2, 4, 6, 7 |
+| 12 | Düşman yapay zekası | Gameplay | MVP | Implemented (Öküz, Gergedan) | design/gdd/mvp-combat-core.md 3.6 | 2, 4, 6, 7 |
 | 13 | Bot yoldaş yapay zekası | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/heroes.md | 2, 6, 7, 9 |
-| 14 | Çevre etkileşimi (inferred) | Gameplay | MVP | Not Started | — | 4, 7, 8 |
+| 14 | Çevre etkileşimi (inferred) | Gameplay | MVP | Implemented (duvar çarpması) | design/gdd/mvp-combat-core.md 3.6 | 4, 7, 8 |
 | 15 | Düşme/canlanma (inferred) | Gameplay | Vertical Slice | Not Started | — | 7, 11 |
 | 16 | İkili hareketler | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/heroes.md | 6, 8, 9 |
 | 17 | Boss sistemi | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/level-01-fener-gecesi.md | 7, 12, 14 |
 | 18 | Bölüm/dalga akışı | Gameplay | Vertical Slice | Kısmen tasarlandı | design/gdd/level-01-fener-gecesi.md | 4, 12, 14, 17 |
 | 19 | Sahne/diyalog | Narrative | Vertical Slice | Not Started | — | 4, 18 |
-| 20 | Animasyon sistemi (inferred) | Core | MVP | Not Started | — | 6, 7 |
-| 21 | HUD | UI | MVP | Not Started | — | 7, 10, 11 |
+| 20 | Animasyon sistemi (inferred) | Core | MVP | Yer tutucu (renk/durum) | — | 6, 7 |
+| 21 | HUD | UI | MVP | Minimum HUD | design/gdd/mvp-combat-core.md 3.7 | 7, 10, 11 |
 | 22 | Menüler ve kahraman seçimi | UI | Vertical Slice | Not Started | — | 5, 11 |
 | 23 | Ses (müzik/efekt) (inferred) | Audio | Alpha | Not Started | — | 7 |
 | 24 | Vuruş hissi ve VFX (inferred) | Gameplay | Alpha | Not Started | — | 7, 20 |
@@ -181,10 +181,11 @@ Kısmen tasarlanmış sistemlerin (1, 6, 9-13, 16-18, 25) GDD'leri mevcut bölü
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 28 |
-| Design docs started (kısmen) | 11 (1, 6, 9, 10, 11, 12, 13, 16, 17, 18, 25) |
+| Design docs started (kısmen) | 11 (1, 6, 9, 10, 11, 12, 13, 16, 17, 18, 25) + 8 MVP sistemi tam GDD (2, 3, 4, 6, 7, 8, 9, 12, 14, 21 min.) |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 0/12 (4 kısmen: 1, 6, 9, 12) |
+| MVP systems designed | 12/12 GDD yazıldı (cihazda doğrulanmadı) |
+| MVP systems implemented | 11/12 (20 Animasyon yer tutucu) |
 | Vertical Slice systems designed | 0/10 (kısmen: 10, 11, 13, 16, 17, 18, 25) |
 
 ---

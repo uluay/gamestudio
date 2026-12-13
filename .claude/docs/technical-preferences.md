@@ -41,9 +41,10 @@
 
 ## Allowed Libraries / Addons
 
-- GUT (testing)
+- GUT 9.6.1 (testing, `addons/gut/`). 9.7.x is incompatible with Godot 4.6.
 - [Others: add as dependencies are approved]
 
 ## Architecture Decisions Log
 
 - ADR-0001 (Proposed): Intent-based input and hero action interface — `docs/architecture/adr-0001-intent-based-input-and-hero-action-interface.md`
+- ADR-0002 (Proposed): Godot project layout, fixed-step loop, placeholder 3D view — `docs/architecture/adr-0002-godot-project-layout-and-fixed-step-loop.md`

@@ -1,0 +1,13 @@
+{
+  "_note": "Initial values derived from prototypes/touch-brawler (needs on-device playtest). See design/gdd/mvp-combat-core.md section 7.",
+  "tick_rate": 60,
+  "arena": { "left": 40.0, "right": 740.0, "lane_top": 300.0, "lane_bottom": 500.0 },
+  "gravity": 1500.0,
+  "lane_tolerance": 28.0,
+  "grab": { "reach": 60.0, "max_hold_time": 3.0, "throw_recovery": 0.3, "release_recovery": 0.2, "held_offset": 38.0 },
+  "thrown": { "speed": 420.0, "duration": 0.8, "collision_damage": 10.0, "collision_x": 40.0, "collision_lane": 28.0, "end_stun": 0.6 },
+  "wall_slam": { "damage": 15.0, "stun_default": 1.5 },
+  "hero_hurt_time": 0.4,
+  "hero_hurt_knockback": 260.0,
+  "enemy_hit_overlap": { "x": 34.0, "lane": 24.0, "max_height": 30.0 }
+}

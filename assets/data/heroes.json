@@ -1,0 +1,18 @@
+{
+  "bao": {
+    "max_hp": 100.0,
+    "walk_speed": 130.0,
+    "depth_speed": 90.0,
+    "jump_velocity": 520.0,
+    "dash": { "speed": 420.0, "duration": 0.18, "recovery": 0.25 },
+    "combo": [
+      { "damage": 8.0,  "reach": 70.0, "knockback": 80.0,  "hit_time": 0.10, "duration": 0.30 },
+      { "damage": 8.0,  "reach": 70.0, "knockback": 80.0,  "hit_time": 0.10, "duration": 0.30 },
+      { "damage": 14.0, "reach": 70.0, "knockback": 260.0, "hit_time": 0.10, "duration": 0.30 }
+    ],
+    "recovery_after_stage": 0.30,
+    "recovery_after_combo": 0.45,
+    "air_attack": { "damage": 10.0, "reach": 70.0, "knockback": 120.0 },
+    "special": { "name": "belly_bump", "damage": 6.0, "radius": 90.0, "knockback": 200.0, "startup": 0.20, "recovery": 0.50, "cooldown": 6.0 }
+  }
+}

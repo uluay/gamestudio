@@ -1,0 +1,16 @@
+{
+  "joystick_radius_dp": 64.0,
+  "joystick_deadzone_dp": 12.0,
+  "dash": { "push_threshold": 0.8, "neutral": 0.2, "window": 0.25 },
+  "layout": {
+    "button_strip_max_fraction": 0.22,
+    "min_touch_dp": 48.0,
+    "touch_area_scale": 1.15,
+    "attack_dp": 72.0,
+    "jump_dp": 52.0,
+    "grab_dp": 52.0,
+    "special_dp": 48.0,
+    "edge_margin_dp": 24.0
+  },
+  "ui_scale": 1.0
+}

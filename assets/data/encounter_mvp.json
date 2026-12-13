@@ -1,0 +1,10 @@
+{
+  "_note": "MVP first-playable encounter: Bao vs 3 Ox + 1 Rhino. Positions in simulation units.",
+  "hero": { "def": "bao", "x": 150.0, "y": 400.0 },
+  "spawns": [
+    { "kind": "ox", "x": 470.0, "y": 360.0 },
+    { "kind": "ox", "x": 540.0, "y": 440.0 },
+    { "kind": "ox", "x": 610.0, "y": 330.0 },
+    { "kind": "rhino", "x": 700.0, "y": 400.0 }
+  ]
+}
