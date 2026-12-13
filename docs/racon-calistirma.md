@@ -39,6 +39,24 @@ Gereken: OpenJDK 17, Android SDK Platform 35, Build-Tools 35.0.1, NDK r28b, Godo
 3. USB hata ayıklaması açık telefonu bağlayın, sağ üstteki Android simgesiyle doğrudan çalıştırın
    ya da **Projeyi Dışa Aktar** ile `.apk` alın.
 
+### Komut satırından APK (Gradle'sız)
+
+Gradle derlemesi gerekmez; Godot'un hazır `android_release.apk` şablonu yeterlidir. Tam SDK
+yerine yalnızca `apksigner` ve `zipalign` (Ubuntu: `apt install apksigner zipalign adb`) yeter:
+bunları `build-tools/35.0.1/` altına bağlayan bir klasörü Editör Ayarları'nda Android SDK yolu
+olarak verin. Android ön ayarında `gradle_build/use_gradle_build=false`, `package/signed=true`,
+mimariler `arm64-v8a` + `armeabi-v7a`. Anahtar ortam değişkenleriyle verilir:
+
+```bash
+GODOT_ANDROID_KEYSTORE_RELEASE_PATH=racon-release.keystore \
+GODOT_ANDROID_KEYSTORE_RELEASE_USER=racon \
+GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=... \
+godot --headless --path . --export-release "Android" build/android/racon.apk
+```
+
+Güncellemelerin eski sürümün üstüne kurulabilmesi için hep aynı anahtar deposu kullanılmalı.
+Anahtar deposu depoya konmaz.
+
 Ekran: `canvas_items` + `expand`, yön sensöre göre (dikey/yatay). Çentik için güvenli alan
 `src/ui/main.gd` içinde uygulanır.
 
