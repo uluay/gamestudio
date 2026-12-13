@@ -1,0 +1,8 @@
+Taban (4 oyuncu)             | dogal bitis: Aga  85.6% takili  14.4% medyan tur  166 ( 752 dk) | 90dk: Aga   1.7% sure  98.3% | ilk Aga medyan 128 dk
+Taban + takas sezgisi        | dogal bitis: Aga  82.4% takili  17.6% medyan tur  102 ( 456 dk) | 90dk: Aga   6.7% sure  93.3% | ilk Aga medyan 38 dk
+2 oyuncu                     | dogal bitis: Aga  99.5% takili   0.6% medyan tur   54 ( 120 dk) | 90dk: Aga  33.3% sure  66.7% | ilk Aga medyan 50 dk
+3 oyuncu                     | dogal bitis: Aga  95.0% takili   5.0% medyan tur   92 ( 316 dk) | 90dk: Aga   7.8% sure  92.2% | ilk Aga medyan 80 dk
+5 oyuncu                     | dogal bitis: Aga  74.2% takili  25.8% medyan tur  235 (1324 dk) | 90dk: Aga   0.6% sure  99.4% | ilk Aga medyan 188 dk
+Baslangic parasi 1000        | dogal bitis: Aga  86.5% takili  13.5% medyan tur  164 ( 739 dk) | 90dk: Aga   1.8% sure  98.2% | ilk Aga medyan 130 dk
+Baslangic parasi 2000        | dogal bitis: Aga  86.2% takili  13.8% medyan tur  162 ( 733 dk) | 90dk: Aga   2.2% sure  97.8% | ilk Aga medyan 124 dk
+Riza +2                      | dogal bitis: Aga  84.3% takili  15.7% medyan tur  170 ( 767 dk) | 90dk: Aga   1.8% sure  98.2% | ilk Aga medyan 134 dk

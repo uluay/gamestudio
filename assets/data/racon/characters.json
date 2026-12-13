@@ -1,0 +1,39 @@
+{
+ "_comment": "Her yetenek, sira tekrar gelene kadar bir kez kullanilir.",
+ "cano": {
+  "name": "Adanalı Cano",
+  "ability": {
+   "type": "card_bonus",
+   "card_type": "loud",
+   "value": 2
+  }
+ },
+ "berkcan": {
+  "name": "Plaza Çocuğu Berkcan",
+  "ability": {
+   "type": "card_bonus",
+   "card_type": "polite",
+   "value": 2
+  }
+ },
+ "nermin": {
+  "name": "Dolmuşçu Nermin",
+  "ability": {
+   "type": "move_adjust",
+   "value": 1
+  }
+ },
+ "riza": {
+  "name": "Emekli Kabadayı Rıza",
+  "ability": {
+   "type": "defense_bonus",
+   "value": 1
+  }
+ },
+ "sukriye": {
+  "name": "Muhtar Şükriye Teyze",
+  "ability": {
+   "type": "cancel_dedikodu"
+  }
+ }
+}

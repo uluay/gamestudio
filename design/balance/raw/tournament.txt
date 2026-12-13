@@ -1,0 +1,5 @@
+Strateji turnuvasi: 1 oyuncu X stratejisi, digerleri 'rational'. Adil pay 25.0%
+  never_attack   kazanma 0.1%  (bitenler n=2278, takilan 8.9%)
+  always_attack  kazanma 20.7%  (bitenler n=2132, takilan 14.7%)
+  greedy_buy     kazanma 23.7%  (bitenler n=2162, takilan 13.5%)
+  cautious_buy   kazanma 24.0%  (bitenler n=2154, takilan 13.8%)
