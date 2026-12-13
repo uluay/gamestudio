@@ -46,4 +46,4 @@
 
 ## Architecture Decisions Log
 
-- [No ADRs yet — use /architecture-decision to create one]
+- ADR-0001 (Proposed): Intent-based input and hero action interface — `docs/architecture/adr-0001-intent-based-input-and-hero-action-interface.md`
