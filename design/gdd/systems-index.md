@@ -47,6 +47,8 @@ Dört Pençe, Android için tek oyunculu 2.5D yana kaydırmalı beat 'em up'tır
 | 27 | Yerelleştirme (inferred) | Meta | Alpha | Not Started | — | 19, 21 |
 | 28 | Çevrimiçi eşli oyun | Meta | Full Vision | Not Started | — | 2, 18 |
 
+**Sistem 4 notu:** Kamera ve oyun alanı, sağdaki tuş şeridi (ekran genişliğinin en çok %22'si) kapatmayacak şekilde tasarlanacak. Bkz. `touch-controls.md` 3.6.
+
 **MVP kapsamı (küçültülmüş):** tek kahraman (Bao), iki düşman tipi (Öküz + Gergedan), temel hareket, dövüş, yakala/fırlat, duvara çarptırma. Geçiş, botlar, süper, boss ve tam bölüm Vertical Slice'ta.
 
 ---

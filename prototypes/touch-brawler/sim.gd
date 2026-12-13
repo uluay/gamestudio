@@ -4,7 +4,7 @@
 extends RefCounted
 
 const L := 40.0
-const R := 920.0
+const R := 740.0
 const LANE_T := 300.0
 const LANE_B := 500.0
 const GRAV := 1500.0

@@ -10,9 +10,9 @@ const Dash = preload("res://dash_detector.gd")
 const JOY_RADIUS := 64.0
 const DEADZONE := 12.0
 const BUTTONS := {
-	"attack": [Vector2(860, 440), 56.0, "SALDIR"],
-	"jump": [Vector2(750, 475), 38.0, "ZIPLA"],
-	"grab": [Vector2(780, 385), 38.0, "YAKALA"],
+	"attack": [Vector2(900, 450), 44.0, "SALDIR"],
+	"jump": [Vector2(838, 498), 32.0, "ZIPLA"],
+	"grab": [Vector2(848, 372), 32.0, "YAKALA"],
 }
 
 var sim = Sim.new()
@@ -32,10 +32,10 @@ func _ready() -> void:
 
 func _reset() -> void:
 	sim = Sim.new()
-	sim.spawn("ox", Vector2(560, 360))
-	sim.spawn("ox", Vector2(640, 440))
-	sim.spawn("ox", Vector2(720, 330))
-	sim.spawn("rhino", Vector2(860, 400))
+	sim.spawn("ox", Vector2(470, 360))
+	sim.spawn("ox", Vector2(540, 440))
+	sim.spawn("ox", Vector2(610, 330))
+	sim.spawn("rhino", Vector2(700, 400))
 
 
 func _input(ev: InputEvent) -> void:

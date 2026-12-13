@@ -28,7 +28,7 @@ Kurallar ve mimari fikri sağlam çıktı: dash kuralı tutarlı, kombo/yakala/d
 
 ### If Proceeding
 Üretim için sıfırdan yazılacak, bu kod taşınmayacak.
-- **Yerleşim sorunu (görüntüde gözlendi):** Sağ alttaki tuş kümesi oyun alanının sağ ~%25'ini kaplıyor. Sağ duvardaki çarpma, tuşların altında kalıyor, Gergedan tuşların arkasına giriyor. Kamera kahramanı ekran merkezinin soluna kilitlemeli ya da olay alanı tuşlardan uzak tutulmalı. `touch-controls.md` ve kamera GDD'sine (sistem 4) eklenecek.
+- **Yerleşim sorunu (görüntüde gözlendi, prototipte düzeltildi):** Tuşlar küçültüldü (Saldır 44 px yarıçap, diğerleri 32) ve arena sağ duvarı x=740'a çekildi (görünür alanın %78'i). İkinci görüntüde tuşlar arena dışında kalıyor. Gerçek cihazda dp boyutları ve ölçek ayrıca doğrulanmalı. Aşağıdaki ilk gözlem: Sağ alttaki tuş kümesi oyun alanının sağ ~%25'ini kaplıyor. Sağ duvardaki çarpma, tuşların altında kalıyor, Gergedan tuşların arkasına giriyor. Kamera kahramanı ekran merkezinin soluna kilitlemeli ya da olay alanı tuşlardan uzak tutulmalı. `touch-controls.md` ve kamera GDD'sine (sistem 4) eklenecek.
 - **Vuruş menzili ve savurma:** Vuruş menzili 70 px, savurma 80 px. Hedef ilk vuruştan sonra uzaklaşınca 3. vuruş boşa gidebilir. Kahraman adım atmalı ya da savurma azaltılmalı. Dövüş GDD'sinde (7) karar verilmeli.
 - **Gergedan kolay mı?** Şerit değiştirerek kaçınma çok kolay (0,28 s yeter). Hücum kilit mantığı: kilit şerit genişliği, kilit hız ve uyarı süresi ayarlanmalı. Oyun testi şart.
 - **Sersemlik penceresi:** 2,0 s içinde 3'lü kombo + yürüyüş sığıyor ama sıkı (1,35 s kombo). Pencere ve Bao toparlanması birlikte dengelenmeli.

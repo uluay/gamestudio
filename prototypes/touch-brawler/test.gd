@@ -89,9 +89,9 @@ func _init() -> void:
 
 	# ---------- T3 grab + throw into wall
 	s = Sim.new()
-	s.hero.pos = Vector2(870, 400)
+	s.hero.pos = Vector2(690, 400)
 	s.hero.facing = 1
-	var ox2 = s.spawn("ox", Vector2(905, 400), "dummy")
+	var ox2 = s.spawn("ox", Vector2(725, 400), "dummy")
 	press(s, "grab")
 	run_steps(s, 0.1)
 	press(s, "attack")
@@ -128,7 +128,7 @@ func _init() -> void:
 	s = Sim.new()
 	s.hero.pos = Vector2(130, 400)
 	s.hero.facing = -1
-	var rh2 = s.spawn("rhino", Vector2(700, 400), "idle")
+	var rh2 = s.spawn("rhino", Vector2(640, 400), "idle")
 	var phase: String = "wait"
 	var t_stun: float = -1.0
 	var t_last: float = 0.0
@@ -168,7 +168,7 @@ func _init() -> void:
 	s = Sim.new()
 	s.hero.pos = Vector2(130, 400)
 	s.hero.facing = -1
-	s.spawn("rhino", Vector2(700, 400), "idle")
+	s.spawn("rhino", Vector2(640, 400), "idle")
 	run_steps(s, 6.0)
 	check("rhino: standing in lane takes 20 damage", s.hero_dmg_taken == 20.0, "taken=%s" % s.hero_dmg_taken)
 
@@ -187,7 +187,7 @@ func _init() -> void:
 	s = Sim.new()
 	for i in 8:
 		s.spawn("ox", Vector2(300 + i * 70, 320 + (i % 4) * 50), "idle")
-	s.spawn("rhino", Vector2(800, 400), "idle")
+	s.spawn("rhino", Vector2(640, 400), "idle")
 	var u0: int = Time.get_ticks_usec()
 	for i in 6000:
 		s.step(DT, {"move": Vector2(0.3, 0.1)})
