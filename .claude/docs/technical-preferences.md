@@ -1,48 +1,52 @@
 # Technical Preferences
 
-<!-- Populated by /setup-engine. Updated as the user makes decisions throughout development. -->
-<!-- All agents reference this file for project-specific standards and conventions. -->
-
 ## Engine & Language
 
-- **Engine**: [TO BE CONFIGURED — run /setup-engine]
-- **Language**: [TO BE CONFIGURED]
-- **Rendering**: [TO BE CONFIGURED]
-- **Physics**: [TO BE CONFIGURED]
+- **Engine**: Godot 4.6 (bkz. `docs/engine-reference/godot/VERSION.md`)
+- **Language**: GDScript, statik tipli (`var x: int`, `func f() -> void`)
+- **Target Platform**: Android — telefon ve tablet, dinamik ekran boyutu
+- **Rendering**: Compatibility (OpenGL ES 3.0) — geniş cihaz desteği, 2D tahta/kart arayüzü için yeterli
+- **Physics**: Kullanılmıyor (2D arayüz tabanlı masa oyunu; zar sonucu kodla üretilir ve animasyonla gösterilir)
+- **Display**: Stretch mode `canvas_items`, aspect `expand`; Control/Container + anchor ile yerleşim, çentik/kenar için güvenli alan (`DisplayServer.get_display_safe_area()`) kullanılır
+- **Android Export**: OpenJDK 17, Android SDK Platform 35, Build-Tools 35.0.1, CMake 3.10.2.4988404, NDK r28b
 
 ## Naming Conventions
 
-- **Classes**: [TO BE CONFIGURED]
-- **Variables**: [TO BE CONFIGURED]
-- **Signals/Events**: [TO BE CONFIGURED]
-- **Files**: [TO BE CONFIGURED]
-- **Scenes/Prefabs**: [TO BE CONFIGURED]
-- **Constants**: [TO BE CONFIGURED]
+- **Classes**: PascalCase (`BoardController`)
+- **Variables/Functions**: snake_case (`move_speed`)
+- **Signals/Events**: snake_case, geçmiş zaman (`street_captured`)
+- **Files**: snake_case, sınıf adıyla eşleşir (`board_controller.gd`)
+- **Scenes/Prefabs**: PascalCase, kök düğüm adıyla eşleşir (`BoardController.tscn`)
+- **Constants**: UPPER_SNAKE_CASE (`MAX_HAND_SIZE`)
+- **Veri anahtarları (JSON)**: snake_case, ASCII (`agha_regions_to_win`)
 
 ## Performance Budgets
 
-- **Target Framerate**: [TO BE CONFIGURED]
-- **Frame Budget**: [TO BE CONFIGURED]
-- **Draw Calls**: [TO BE CONFIGURED]
-- **Memory Ceiling**: [TO BE CONFIGURED]
+- **Target Framerate**: 60 fps
+- **Frame Budget**: 16,6 ms
+- **Draw Calls**: ≤ 150 (düşük seviye telefon)
+- **Memory Ceiling**: 512 MB
 
 ## Testing
 
-- **Framework**: [TO BE CONFIGURED]
-- **Minimum Coverage**: [TO BE CONFIGURED]
-- **Required Tests**: Balance formulas, gameplay systems, networking (if applicable)
+- **Framework**: GUT (Godot Unit Test)
+- **Minimum Coverage**: Tüm oyun kuralları ve formüller (saldırı çözümü, kira, Ağa, iflas, kartlar)
+- **Required Tests**: Denge formülleri, oyun sistemleri. Kural motoru, `tools/balance-sim/racon_sim.py` ile aynı sonuçları üretmeli (aynı JSON verisi, aynı kurallar; denge simülasyonu referans uygulamadır).
+- **Denge simülasyonu**: `tools/balance-sim/` (Python, 13 test). Kural veya veri değişince çalıştırılır; rapor `design/balance/racon-balance-report.md`.
 
 ## Forbidden Patterns
 
-<!-- Add patterns that should never appear in this project's codebase -->
-- [None configured yet — add as architectural decisions are made]
+- Kodda sabit oyun değeri (fiyat, kira, bonus, para): hepsi `assets/data/racon/*.json` içinde
+- Tipsiz GDScript
+- Gereksiz singleton/autoload: bağımlılık enjeksiyonu tercih edilir (testlenebilirlik)
+- Sabit piksel yerleşimi: yalnızca anchor/container ile yerleşim
 
 ## Allowed Libraries / Addons
 
-<!-- Add approved third-party dependencies here -->
-- [None configured yet — add as dependencies are approved]
+- GUT (test)
 
 ## Architecture Decisions Log
 
-<!-- Quick reference linking to full ADRs in docs/architecture/ -->
-- [No ADRs yet — use /architecture-decision to create one]
+- Kural motoru verisi JSON (`assets/data/racon/`), oyun ve simülatör aynı dosyaları okur
+- Kazanma koşulu 1 bölgede Ağa; savunma bonusu tablosu 1,1,1,1,2,2 (denge raporu)
+- Resmi ADR'ler henüz yazılmadı: `/architecture-decision` ile oluşturulacak
