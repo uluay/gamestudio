@@ -76,7 +76,8 @@ static func describe(game: RaconGame, e: Dictionary) -> String:
 			var defense := "%s «%s» kartıyla savundu. " % [d, game.card_name(dc)] if dc != "" else "%s kart açmadı. " % d
 			return defense + line + (" - %s kazandı!" % a if e["won"] else " - %s savundu!" % d)
 		"capture":
-			return "%s sokağı ele geçirdi, %s ödedi." % [who, money(int(e["paid"]))]
+			return "%s, %s sokağını %s'dan aldı; saldırı bedeli %s (kira değil)." % [who, game.board.square_name(int(e["street"])),
+				player_name(game, int(e["from"])), money(int(e["paid"]))]
 		"attack_penalty":
 			return "%s saldırıyı kaybetti: %s ceza." % [who, money(int(e["amount"]))]
 		"dedikodu":
@@ -112,6 +113,20 @@ static func describe(game: RaconGame, e: Dictionary) -> String:
 		"bank_gain":
 			return "%s bankadan %s aldı." % [who, money(int(e["amount"]))]
 	return ""
+
+
+## Sokagin el degistirme kaydi (taken: sokak -> {"by", "from", "round"}) payer'in eskiden sahip oldugu ve
+## saldiriyla kaybettigi bir sokakta kira odedigini gosteriyorsa aciklama doner; yoksa "".
+## Ornek: rent_note(game, {5: {"by": 2, "from": 0, "round": 7}}, 5, 0)
+##   -> "Bu sokak eskiden senindi; Nermin 7. turda saldırıyla senden geri aldı."
+static func rent_note(game: RaconGame, taken: Dictionary, street: int, payer: int) -> String:
+	if not taken.has(street):
+		return ""
+	var t: Dictionary = taken[street]
+	if int(t["from"]) != payer or int(t["by"]) != game.streets.owner_of(street):
+		return ""
+	return "Bu sokak eskiden senindi; %s %d. turda saldırıyla senden geri aldı." % [
+		player_name(game, int(t["by"])), int(t["round"])]
 
 
 const REASON_NAMES := {"fatura": "Fatura", "karakol": "Karakol cezası", "dolmus": "Dolmuş", "dedikodu": "Dedikodu"}
@@ -166,9 +181,10 @@ static func personal(game: RaconGame, e: Dictionary, h: int) -> Dictionary:
 				return _line("%s saldırısını kaybettin." % street, LOSS)
 		"capture":
 			if me:
-				return _line("%s için %s'a bedel ödedin (−%s)." % [sq_name, player_name(game, int(e["from"])), money(int(e["paid"]))], LOSS)
+				return _line("%s artık SENİN. Saldırıyı kazanan, fiyatın yarısını eski sahibine öder: %s'a %s saldırı bedeli (kira değil)." % [
+					sq_name, player_name(game, int(e["from"])), money(int(e["paid"]))], INFO)
 			if int(e["from"]) == h:
-				return _line("%s, %s için sana bedel ödedi (+%s)." % [player_name(game, pid), sq_name, money(int(e["paid"]))], GAIN)
+				return _line("%s, %s sokağını aldığı için sana saldırı bedeli ödedi (+%s)." % [player_name(game, pid), sq_name, money(int(e["paid"]))], GAIN)
 		"attack_penalty":
 			if me:
 				return _line("Saldırı cezası: %s'a %s ödedin." % [player_name(game, int(e["owner"])), money(int(e["amount"]))], LOSS)

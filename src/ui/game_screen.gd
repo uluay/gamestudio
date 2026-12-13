@@ -30,6 +30,7 @@ var _wait: float = 0.0
 var _shown_pending: Dictionary = {}
 var _hand_key: String = "-"
 var _last_attack_card: String = ""
+var _taken: Dictionary = {}      # sokak -> {"by", "from", "round"}: son saldiriyla el degistirme
 var _digest: Dictionary = {}     # insan oyuncu id -> Array[Dictionary] (son turundan beri onu etkileyenler)
 var _snap: Dictionary = {}       # insan oyuncu id -> {money, streets, cards} (son ozet anindaki durum)
 var _summary: Control            # acik ozet penceresi
@@ -172,14 +173,17 @@ func _apply_events(events: Array[Dictionary]) -> float:
 			"to_karakol":
 				_board.queue_jump(pid, game.board.first_of_type("karakol"))
 			"buy":
+				_taken.erase(int(e["street"]))
 				_board.flash(int(e["street"]), RaconBoardView.player_color(pid))
 				if not game.players[pid].is_bot:
 					_board.toast("%s artık SENİN!" % game.board.square_name(int(e["street"])), RaconBoardView.player_color(pid))
 			"rent":
 				_board.flash(int(e["street"]), Color("ef233c"))
 				if _involves_human([pid, int(e["owner"])]):
-					_board.toast("%s, %s'a %s kira ödedi" % [RaconEventText.player_name(game, pid),
-						RaconEventText.player_name(game, int(e["owner"])), RaconEventText.money(int(e["amount"]))], Color("ef233c"))
+					var note := RaconEventText.rent_note(game, _taken, int(e["street"]), pid)
+					_board.toast("%s, %s sokağı için %s'a %s kira ödedi%s" % [RaconEventText.player_name(game, pid),
+						game.board.square_name(int(e["street"])), RaconEventText.player_name(game, int(e["owner"])),
+						RaconEventText.money(int(e["amount"])), "" if note == "" else "\n" + note], Color("ef233c"))
 			"attack":
 				_last_attack_card = String(e["card"])
 			"attack_result":
@@ -187,6 +191,7 @@ func _apply_events(events: Array[Dictionary]) -> float:
 				d["attack_card"] = _last_attack_card
 				_board.show_duel(d)
 			"capture":
+				_taken[int(e["street"])] = {"by": pid, "from": int(e["from"]), "round": game.round_number}
 				_board.flash(int(e["street"]), RaconBoardView.player_color(pid))
 			"bankrupt":
 				_board.sync_positions()
@@ -196,6 +201,10 @@ func _apply_events(events: Array[Dictionary]) -> float:
 			var line := RaconEventText.personal(game, e, h)
 			if line.is_empty():
 				continue
+			if type == "rent" and pid == h:
+				var rn := RaconEventText.rent_note(game, _taken, int(e["street"]), h)
+				if rn != "":
+					line["text"] = String(line["text"]) + " " + rn
 			(_digest[h] as Array).append(line)
 			# baskasinin yaptigi ve senden bir sey goturen olay: hemen goster
 			if line["kind"] == RaconEventText.LOSS and pid != h and type in ["attack_result", "card_stolen"]:
@@ -326,7 +335,7 @@ func _prompt_text(pending: Dictionary) -> String:
 			var s := int(ctx["street"])
 			return "%s: %s, %s'ın sokağı. Kira öde ya da kart açıp saldır.\nKazanırsan %s öder, sokağı alırsın; kaybedersen %s ceza." % [
 				who, game.board.square_name(s), RaconEventText.player_name(game, int(ctx["owner"])),
-				RaconEventText.money(game.streets.price(s) / 2), RaconEventText.money(game.streets.rent(s) * 2)]
+				RaconEventText.money(game.streets.price(s) / 2), RaconEventText.money(game.streets.rent(s) * 2)] + _former_note(s, int(pending["player"]))
 		"defend":
 			var s := int(ctx["street"])
 			return "%s: %s, «%s» kartıyla %s'na saldırıyor! Saldırı +%d, savunman +%d. Kart açacak mısın?" % [
@@ -344,6 +353,12 @@ func _prompt_text(pending: Dictionary) -> String:
 		"choose_street_himaye":
 			return "%s: himaye jetonunu koyacağın sokağı seç." % who
 	return who
+
+
+## Insan oyuncu kira/saldiri secerken: sokak eskiden onunsa kimin ne zaman aldigini soyler.
+func _former_note(s: int, payer: int) -> String:
+	var note := RaconEventText.rent_note(game, _taken, s, payer)
+	return "" if note == "" else "\n" + note
 
 
 func _region_name(s: int) -> String:

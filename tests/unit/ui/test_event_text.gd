@@ -67,3 +67,35 @@ func test_event_text_rent_received_is_gain() -> void:
 	var line := RaconEventText.personal(game, e, 0)
 	# Assert
 	assert_eq(line["kind"], RaconEventText.GAIN)
+
+
+func test_event_text_rent_note_explains_street_taken_back() -> void:
+	# Arrange: oyuncu 0 sokagi aldi, Nermin (1) 7. turda saldiriyla geri aldi
+	game.streets.set_owner(6, 1)
+	var taken := {6: {"by": 1, "from": 0, "round": 7}}
+	# Act
+	var note := RaconEventText.rent_note(game, taken, 6, 0)
+	# Assert
+	assert_true(note.contains("eskiden senindi"))
+	assert_true(note.contains("Nermin"))
+	assert_true(note.contains("7. turda"))
+
+
+func test_event_text_rent_note_empty_when_owner_changed_again() -> void:
+	# Arrange: kayittaki alan artik sahip degil (ornegin bankaya satildi, baskasi aldi)
+	game.streets.set_owner(6, 0)
+	var taken := {6: {"by": 1, "from": 0, "round": 7}}
+	# Act
+	var note := RaconEventText.rent_note(game, taken, 6, 0)
+	# Assert
+	assert_eq(note, "")
+
+
+func test_event_text_capture_payment_is_not_called_rent() -> void:
+	# Arrange
+	var e := {"type": "capture", "player": 0, "from": 1, "street": 6, "paid": 80}
+	# Act
+	var line := RaconEventText.personal(game, e, 0)
+	# Assert
+	assert_true(String(line["text"]).contains("kira değil"))
+	assert_true(String(line["text"]).contains("SENİN"))
