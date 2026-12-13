@@ -137,3 +137,10 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+
+# === Godot ===
+.godot/
+*.translation
+export_presets.cfg
+*.keystore
+*.jks
