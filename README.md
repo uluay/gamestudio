@@ -1,6 +1,6 @@
 # Racon APK
 
-racon-0.1.1.apk: Android (arm64-v8a + armeabi-v7a), imzali surum.
-Kaynak: claude/amazing-goldberg-hylgfd dali, commit 4fa9b35.
+racon-0.1.2.apk: Android (arm64-v8a + armeabi-v7a), imzali surum.
+Kaynak: claude/amazing-goldberg-hylgfd dali, commit fb28cd1.
 Kurulum: dosyayi telefona indir, ac, "bilinmeyen kaynaklar" iznini ver.
-0.1.0 uzerine guncelleme olarak kurulur (ayni imza).
+Onceki surumlerin uzerine guncelleme olarak kurulur (ayni imza).
