@@ -29,7 +29,7 @@ Vadi üç aydır yağmur görmemiştir. Köylüler çanın bu gece çalınacağ�
 | 3 | **Taş Köprü** | Ayılar, ilk Gergedan er | Ayılar köprüyü tutar. Dar alanda düşmanları nehre atmak mümkündür. Köprünün sonunda ilk gergedan er **duvara çarptırma** mekaniğini öğretir. |
 | 4 | **Çan Meydanı** | Öküz dalgaları, sonra boss | Öküzler çanı halatlarla indirmeye çalışır. Oyuncu dalgaları savuştururken **halatları korur**. Dalgalar bitince bölüm sonu düşmanı gelir. |
 
-Kahraman katılımı: Bao ve Miko bölge 1'de oyundadır, Raya bölge 1 sonunda, Suna bölge 2'de katılır. Tek oyunculu modda ve oyuncu seçimine göre bu giriş sırasının nasıl çalışacağı **[TBD]** (bkz. Uç Durumlar).
+Kahraman katılımı: Bao ve Miko bölge 1'de oyundadır, Raya bölge 1 sonunda, Suna bölge 2'de katılır. Oyuncu bir kahramanı yönetir, diğer üçü bot olarak hikayedeki giriş noktalarında ekibe katılır (bkz. `heroes.md` 3.4). Oyuncu Raya ya da Suna'yı seçtiyse giriş sırasının nasıl çalışacağı **[TBD]**.
 
 ### 3.3 Bölüm sonu: Yüzbaşı Kayaburun
 

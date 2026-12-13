@@ -6,7 +6,7 @@
 
 ## 1. Genel Bakış
 
-Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. İlk sürümde oyun tek oyunculudur (tek cihaz, tek oyuncu). Eşli oyun (2-4 kişi) yalnızca çevrimiçi olarak sonra eklenecektir.
+Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. İlk sürümde oyun tek oyunculudur (tek cihaz, tek oyuncu): oyuncu bir kahramanı yönetir, diğer üçü bot olarak ekibe eşlik eder. Eşli oyun (2-4 kişi) yalnızca çevrimiçi olarak sonra eklenecektir.
 
 ## 2. Oyuncu Fantezisi
 
@@ -44,7 +44,15 @@ Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kur
 - **Suna:** Nehir tapınağının gezgin habercisidir. Titiz ve alaycıdır. Barajı ilk o görmüştür ama kimseyi inandıramamıştır.
 - **Miko:** Pazarın yankesicisidir. Geveze ve çıkarcıdır. Ekibe, çaldığı kesenin içinden birliğin baskın planı çıkınca katılır.
 
-### 3.4 İkili hareketler
+### 3.4 Bot yoldaşlar
+
+- Oyuncu bir kahramanı yönetir. Diğer üç kahraman **yapay zeka botu** olarak ekipte savaşır.
+- Her bot kendi kahramanının rolüne göre davranır: Bao yakın durur ve tutup fırlatır, Raya sürüye dalar, Suna uzaktan ve havadan destek verir, Miko uzak düşmanı çekip kaçar.
+- Botlar oyuncunun yerini kapmamalı: düşmanları öldürmede aşırı baskın olmamalı ve oyuncuyu hedef için ezmemeli. Bot hasar ve etkinlik çarpanı **[TBD]**.
+- Botlar oyuncuyla ikili hareketleri yapabilir (ör. Bao botu oyuncu Miko'yu fırlatır ya da oyuncu Bao botu, bot Miko'yu fırlatır). Başlatma kuralı **[TBD]**.
+- Bölüm 1'de Raya ve Suna hikayede sonradan katılır, bot olarak da o noktada ekibe girer. Oyuncunun kahraman seçimi (başta seçim mi, hikayede sabit mi) **[TBD]**.
+
+### 3.5 İkili hareketler
 
 | Hareket | Kahramanlar | Etki |
 |---|---|---|
@@ -71,7 +79,9 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 
 - Suna'nın Rüzgar Perdesi, fırlatılan bir **düşmanı** mı, **eşyayı** mı, yoksa her ikisini mi geri yollar? Kesinleştirilmeli.
 - Bao, Miko'yu fırlatırken Miko'nun Kanca Çekişi ya da süper saldırısı sürüyorsa ne olur?
-- Dört oyuncu aynı kahramanı seçebilir mi? (Önerilen varsayılan: hayır, her kahraman bir kez.)
+- Oyuncunun seçtiği kahramanın botu olur mu? (Hayır: her kahraman bir kez, oyuncunun seçtiği hariç üçü bot.)
+- Bot düşerse (can biter) ne olur? Oyuncu onu canlandırabilir mi? **[TBD]**
+- Bot, oyuncunun hedeflediği düşmanı kapar ya da fırlatılan düşmana çarparsa dost ateşi var mı?
 - Bir oyuncu düşerse (can biter) ekip nasıl devam eder: canlanma kuralı **[TBD]**.
 - Raya'nın Kaplan Atılışı bir duvara veya kenara çarparsa?
 - Miko'nun Kanca Çekişi bir gergedana (zırhlı, önden hasar almaz) uygulanabilir mi? Çekilen düşman sersemler mi?
@@ -81,6 +91,7 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 
 - **Düşmanlar** (`enemies.md`): her kahramanın en etkili olduğu düşman tipi vardır.
 - **Girdi sistemi:** tek oyuncu, dokunmatik (isteğe bağlı kontrolcü).
+- **Yapay zeka sistemi:** bot yoldaşlar (kahramana özel roller, oyuncuyla uyum, performans).
 - **Bölüm 1** (`level-01-fener-gecesi.md`): öğretici, dalgalar, boss.
 - **Animasyon / iskelet:** T-pose'dan iskelet kurulumu (Tripo üretimi, Blender).
 - **Çevrimiçi eşli oyun (gelecek):** kahraman durumu oyuncu girdisinden türetilebilir olmalı.
@@ -104,5 +115,7 @@ Tüm değerler harici veri dosyasında tutulacaktır (kodda sabit değer yok).
 - [ ] Güç/Hız/Dayanıklılık/Menzil sıralaması oyunda ölçülebilir olarak tablodaki sıralamayla uyuşur (ör. Bao en yavaş, Miko en hızlı; Suna en uzun menzilli).
 - [ ] Her zayıf yan oyunda gözlemlenebilir (Bao toparlanma süresi, Raya saldırı sonrası açık kalma penceresi, Suna ve Miko'nun düşük can/hasarı).
 - [ ] Bao-Miko ve Suna-Raya ikili hareketleri tetiklenir. Rüzgarlı atılış mesafesi tek atılışın 2 katıdır (test ile doğrulanır).
+- [ ] Oyuncu bir kahraman seçip yönetir. Diğer üç kahraman bot olarak aynı sahnede savaşır ve her biri rolüne uygun davranır (Bao yakın/tutma, Suna uzak/hava vb.).
+- [ ] Bot, oyuncuyu çevresinde sıkıştırmaz ve oyuncunun yarısından fazla öldürmeyi yapmaz (oyun testiyle doğrulanır, eşik [TBD]).
 - [ ] Tek oyuncu, dokunmatik kontrolle tüm kahraman eylemlerini (kombo, fırlatma, özel hareket, süper saldırı) kullanabilir.
 - [ ] Oyuncu girdisi simülasyondan ayrıdır (çevrimiçi desteğe engel olmaz).

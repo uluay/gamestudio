@@ -51,6 +51,7 @@ Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
 ## Teknik Kısıtlar (konseptten doğan)
 
 - **Tek cihaz, tek oyuncu.** Girdi birincil olarak dokunmatiktir (sanal joystick + tuşlar). Bluetooth kontrolcü desteği isteğe bağlı, **[TBD]**. Aynı cihazda birden fazla oyuncu desteklenmez.
+- **Üç yapay zeka yoldaşı.** Aynı anda sahnede 4 kahraman ve düşman sürüleri olur; bot AI ve performans bütçesi buna göre planlanmalı. Bot, ileride çevrimiçi eşli oyunda boş koltuğu doldurmak için de kullanılabilir (aynı AI, farklı kontrolcü).
 - **Çevrimiçi eşli oyun sonra gelecek.** Bu yüzden başından itibaren: girdi (input) ile simülasyon ayrılmalı, oyun durumu oyuncu başına girdi akışından sürülmeli, oyuncu sayısı ve oyuncu kimliği sabit kodlanmamalı. Ağ kodu şimdi yazılmaz, ama mimari buna engel olmamalı.
 - **Android performansı.** Hedef kare hızı, bellek tavanı ve en düşük cihaz sınıfı belirlenmeli (4 kahraman + düşman sürüleri + 2.5D).
 
@@ -60,7 +61,7 @@ Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
 | ---- | ---- | ---- |
 | 1 | ~~Tek cihazda 2-4 oyuncu girdisi~~ | **Kapandı:** tek cihaz = tek oyuncu. Eşli oyun yalnızca çevrimiçi. |
 | 2 | Tek oyuncuda dokunmatik şema (joystick + tuşlar) ve özel hareket / süper saldırı tuşları nasıl yerleşir? | Açık |
-| 3 | Tek oyuncuda diğer kahramanlar var mı (yapay zeka yoldaşı), yoksa tek kahraman mı? | Açık |
+| 3 | ~~Diğer kahramanlar?~~ | **Kapandı:** oyuncu bir kahramanı yönetir, diğer üçü **bot (yapay zeka yoldaşı)** olarak ekipte yer alır. Bot davranışı ve oyuncunun kahraman seçimi için bkz. `heroes.md` 3.5. |
 | 4 | Motor: Godot 4.6 referans olarak repoda var ama henüz seçilmedi. | Açık, `/setup-engine` |
 | 5 | Para kazanma modeli (ücretli, reklam, uygulama içi satın alma)? | Açık |
 | 6 | Süper saldırı nasıl dolar (enerji çubuğu, ortak çubuk, bekleme süresi)? | Açık |

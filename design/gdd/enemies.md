@@ -55,11 +55,12 @@ sersemleme_süresi = taban_sersemleme(tip)
 - Fırlatılan düşman başka bir düşmana çarparsa hasar verir mi? (Bao/Suna etkileşimi, Rüzgar Perdesi.)
 - Dört oyuncu aynı Öküz sürüsüne saldırırsa aşırı kolaylaşma / aşırı kalabalık.
 - Düşman, oyuncu düşmüş (bayılmış) kahramanı hedef alır mı?
+- Düşman oyuncuyu mu, botları mı hedefler? (Öneri: oyuncuya ağırlık verir ama botlara da saldırır, böylece bot ekibin gerçek üyesi gibi hissettirir.) **[TBD]**
 
 ## 6. Bağımlılıklar
 
 - **Kahramanlar** (`heroes.md`): hasar, fırlatma, çekme, geri itme mekanikleri.
-- **Yapay zeka sistemi:** sürü hücumu, mesafe koruma, blok ve yakalama, hedef seçimi (en yakın / rastgele oyuncu).
+- **Yapay zeka sistemi:** sürü hücumu, mesafe koruma, blok ve yakalama, hedef seçimi (oyuncu ve 3 bot arasında).
 - **Bölüm tasarımı:** duvar, sütun, nehir, fener direği gibi ortam nesneleri.
 - **Animasyon:** her saldırı için okunabilir uyarı pozu.
 
