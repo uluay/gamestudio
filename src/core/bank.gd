@@ -16,12 +16,13 @@ func _init(data: RaconData, board: RaconBoard, streets: RaconStreets) -> void:
 
 ## payer_id oyuncusundan amount tahsil eder; recipient_id -1 ise banka.
 ## Para yetmezse sokaklar yari fiyata satilir; yine yetmezse oyuncu elenir.
-## Doner: {"paid": int, "sold": Array[int], "bankrupt": bool}
+## Doner: {"paid": int, "sold": Array[int], "bankrupt": bool, "discarded": Array[String]}
 func charge(players: Array[PlayerState], payer_id: int, amount: int, recipient_id: int = -1) -> Dictionary:
 	var payer := players[payer_id]
 	var sold: Array[int] = []
+	var discarded: Array[String] = []
 	if amount <= 0 or payer.eliminated:
-		return {"paid": 0, "sold": sold, "bankrupt": false}
+		return {"paid": 0, "sold": sold, "bankrupt": false, "discarded": discarded}
 	while payer.money < amount:
 		var street := _pick_street_to_sell(payer_id)
 		if street == -1:
@@ -38,8 +39,9 @@ func charge(players: Array[PlayerState], payer_id: int, amount: int, recipient_i
 		payer.eliminated = true
 		for street in _streets.streets_of(payer_id):
 			_streets.set_owner(street, RaconStreets.NO_OWNER)
+		discarded = payer.hand.duplicate()
 		payer.hand.clear()
-	return {"paid": paid, "sold": sold, "bankrupt": bankrupt}
+	return {"paid": paid, "sold": sold, "bankrupt": bankrupt, "discarded": discarded}
 
 
 ## Once en az tamamlanmis bolgenin sokagi, esitlikte en ucuzu.
