@@ -99,3 +99,38 @@ func test_event_text_capture_payment_is_not_called_rent() -> void:
 	# Assert
 	assert_true(String(line["text"]).contains("kira değil"))
 	assert_true(String(line["text"]).contains("SENİN"))
+
+
+func test_event_text_card_info_shows_power_per_street_type() -> void:
+	# Arrange: oyuncu 0 Cano (Gurultulu kartlara +3), G1 Gurultulu
+	var p := game.players[0]
+	# Act
+	var info := RaconEventText.card_info(game, p, "G1")
+	# Assert
+	var lines: Array = info["lines"]
+	assert_eq(info["type_name"], "Gürültülü")
+	assert_true(String(info["text"]) != "")
+	assert_true(String(lines[0]).ends_with("+3"))
+	assert_true(String(lines[1]).ends_with("+1"))
+	assert_true(String(lines[2]).contains("+3 daha"))
+
+
+func test_event_text_card_info_totals_power_on_current_street() -> void:
+	# Arrange: Lojman Yolu (6) tekinsizlik 2; Cano + Gurultulu = 3 + 3
+	var p := game.players[0]
+	# Act
+	var info := RaconEventText.card_info(game, p, "G1", 6)
+	# Assert
+	var joined := "\n".join(info["lines"] as Array)
+	assert_true(joined.contains("toplam +6"))
+
+
+func test_event_text_card_info_polite_card_has_no_cano_bonus() -> void:
+	# Arrange
+	var p := game.players[0]
+	# Act
+	var info := RaconEventText.card_info(game, p, "K1")
+	# Assert
+	var joined := "\n".join(info["lines"] as Array)
+	assert_false(joined.contains("yeteneği"))
+	assert_true(String((info["lines"] as Array)[0]).ends_with("+1"))

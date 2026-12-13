@@ -129,6 +129,36 @@ static func rent_note(game: RaconGame, taken: Dictionary, street: int, payer: in
 		player_name(game, int(t["by"])), int(t["round"])]
 
 
+## Kultur Soku karti bilgi penceresinin icerigi. street >= 0 ise o sokaktaki gucu de hesaplar.
+## Donen: {"name", "type_name", "text", "lines": Array[String]}.
+## Ornek: card_info(game, game.players[0], "G1", 6)["lines"][0] -> "Sakin sokaklarda (tekinsizlik 1-3): +3"
+static func card_info(game: RaconGame, p: PlayerState, cid: String, street: int = -1) -> Dictionary:
+	var ctype := game.card_type(cid)
+	var flavour := ""
+	for card: Dictionary in game.data.cards["kultur"]:
+		if String(card["id"]) == cid:
+			flavour = String(card.get("text", ""))
+	var rules := game.data.rules
+	var low_max := int(rules["card_power_low_max_tekinsizlik"])
+	var t_max := int(rules["tekinsizlik_max"])
+	var lines: Array[String] = [
+		"Sakin sokaklarda (tekinsizlik %d-%d): +%d" % [int(rules["tekinsizlik_min"]), low_max,
+			RaconCardRules.card_power(rules, ctype, low_max)],
+		"Tekinsiz sokaklarda (tekinsizlik %d-%d): +%d" % [low_max + 1, t_max, RaconCardRules.card_power(rules, ctype, t_max)],
+	]
+	var ab := game.character_ability(p)
+	if ab["type"] == "card_bonus" and ab["card_type"] == ctype:
+		lines.append("%s yeteneği: bu türde +%d daha (her turda bir kez; %s)." % [player_name(game, p.id), int(ab["value"]),
+			"şu an kullanılabilir" if not p.ability_used else "bu tur kullanıldı"])
+	if street >= 0:
+		var tek := game.streets.tekinsizlik(street)
+		lines.append("Şu anki sokak %s (tekinsizlik %d): toplam +%d" % [game.board.square_name(street), tek,
+			game.card_power(p, ctype, tek)])
+	lines.append("Saldırırken ya da savunurken açılır; açılınca elden gider.")
+	return {"name": game.card_name(cid), "type_name": "Gürültülü" if ctype == "loud" else "Kibar",
+		"text": flavour, "lines": lines}
+
+
 const REASON_NAMES := {"fatura": "Fatura", "karakol": "Karakol cezası", "dolmus": "Dolmuş", "dedikodu": "Dedikodu"}
 const GAIN := "gain"
 const LOSS := "loss"

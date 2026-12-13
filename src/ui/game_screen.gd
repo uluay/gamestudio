@@ -33,6 +33,7 @@ var _last_attack_card: String = ""
 var _taken: Dictionary = {}      # sokak -> {"by", "from", "round"}: son saldiriyla el degistirme
 var _digest: Dictionary = {}     # insan oyuncu id -> Array[Dictionary] (son turundan beri onu etkileyenler)
 var _snap: Dictionary = {}       # insan oyuncu id -> {money, streets, cards} (son ozet anindaki durum)
+var _card_popup: Control         # acik kart bilgi penceresi
 var _summary: Control            # acik ozet penceresi
 
 
@@ -137,7 +138,7 @@ func _process(delta: float) -> void:
 	if game.is_over():
 		_show_game_over()
 		return
-	if _summary:
+	if _summary or _card_popup:
 		return
 	if not game.pending.is_empty():
 		var h := int(game.pending["player"])
@@ -296,25 +297,31 @@ func _refresh_hand(p: PlayerState) -> void:
 	if p == null:
 		return
 	var title := Label.new()
-	title.text = "%s'ın kartları:" % RaconEventText.player_name(game, p.id) if not p.hand.is_empty() else "Elde kart yok."
+	title.text = "%s'ın kartları (bilgi için dokun):" % RaconEventText.player_name(game, p.id) if not p.hand.is_empty() else "Elde kart yok."
 	title.add_theme_font_size_override("font_size", 26)
 	title.add_theme_color_override("font_color", RaconTheme.MUTED)
 	_hand.add_child(title)
 	for cid in p.hand:
 		var loud := game.card_type(cid) == "loud"
-		var chip := PanelContainer.new()
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color("8c2f39") if loud else Color("2f6f8c")
-		box.set_corner_radius_all(10)
-		box.content_margin_left = 12
-		box.content_margin_right = 12
-		box.content_margin_top = 6
-		box.content_margin_bottom = 6
-		chip.add_theme_stylebox_override("panel", box)
-		var l := Label.new()
-		l.text = "%s · %s" % [game.card_name(cid), "Gürültülü" if loud else "Kibar"]
-		l.add_theme_font_size_override("font_size", 24)
-		chip.add_child(l)
+		var chip := Button.new()
+		chip.text = "%s · %s" % [game.card_name(cid), "Gürültülü" if loud else "Kibar"]
+		chip.add_theme_font_size_override("font_size", 24)
+		chip.custom_minimum_size = Vector2(0, 56)
+		var base := Color("8c2f39") if loud else Color("2f6f8c")
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var box := StyleBoxFlat.new()
+			box.bg_color = base.lightened(0.15) if state in ["hover", "pressed"] else base
+			box.set_corner_radius_all(10)
+			box.content_margin_left = 14
+			box.content_margin_right = 14
+			box.content_margin_top = 6
+			box.content_margin_bottom = 6
+			if state == "focus":
+				box.draw_center = false
+				box.border_color = Color.WHITE
+				box.set_border_width_all(2)
+			chip.add_theme_stylebox_override(state, box)
+		chip.pressed.connect(_show_card_info.bind(p.id, cid))
 		_hand.add_child(chip)
 
 
@@ -509,6 +516,75 @@ func _show_summary(h: int) -> void:
 	ok.pressed.connect(_close_summary.bind(h))
 	col.add_child(ok)
 	ok.grab_focus.call_deferred()
+
+
+## Elindeki karta dokununca: adi, turu, aciklamasi ve hangi sokakta kac guc verdigi.
+func _show_card_info(pid: int, cid: String) -> void:
+	_close_card_info()
+	var street := -1
+	if not game.pending.is_empty() and int(game.pending["player"]) == pid \
+			and (game.pending["context"] as Dictionary).has("street"):
+		street = int(game.pending["context"]["street"])
+	var info := RaconEventText.card_info(game, game.players[pid], cid, street)
+	var loud := game.card_type(cid) == "loud"
+	_card_popup = ColorRect.new()
+	(_card_popup as ColorRect).color = Color(0, 0, 0, 0.55)
+	_card_popup.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_card_popup.gui_input.connect(func(ev: InputEvent) -> void:
+		if (ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed) \
+				or (ev is InputEventScreenTouch and (ev as InputEventScreenTouch).pressed):
+			_close_card_info())
+	add_child(_card_popup)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card_popup.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(minf(size.x - 80, 760), 0)
+	var box := StyleBoxFlat.new()
+	box.bg_color = RaconTheme.PANEL
+	box.border_color = Color("e85d75") if loud else Color("4ea8de")
+	box.set_border_width_all(4)
+	box.set_corner_radius_all(18)
+	box.set_content_margin_all(28)
+	panel.add_theme_stylebox_override("panel", box)
+	center.add_child(panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	panel.add_child(col)
+	var name_l := Label.new()
+	name_l.text = "«%s»" % String(info["name"])
+	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_l.add_theme_font_size_override("font_size", 44)
+	col.add_child(name_l)
+	var type_l := Label.new()
+	type_l.text = "Kültür Şoku · %s" % String(info["type_name"])
+	type_l.add_theme_font_size_override("font_size", 28)
+	type_l.add_theme_color_override("font_color", box.border_color)
+	col.add_child(type_l)
+	var flav := Label.new()
+	flav.text = String(info["text"])
+	flav.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	flav.add_theme_font_size_override("font_size", 30)
+	flav.add_theme_color_override("font_color", RaconTheme.MUTED)
+	col.add_child(flav)
+	col.add_child(HSeparator.new())
+	for line: String in info["lines"]:
+		var l := Label.new()
+		l.text = line
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 28)
+		col.add_child(l)
+	var ok := RaconTheme.big_button("Kapat")
+	ok.pressed.connect(_close_card_info)
+	col.add_child(ok)
+	ok.grab_focus.call_deferred()
+
+
+func _close_card_info() -> void:
+	if _card_popup:
+		_card_popup.queue_free()
+		_card_popup = null
 
 
 func _close_summary(h: int) -> void:
