@@ -77,12 +77,18 @@ class TestRules(unittest.TestCase):
         self.assertEqual(g.defense_base(a, s1), 2 + g.C[a.char]["ability"].get("value", 0)
                          if g.C[a.char]["ability"]["type"] == "defense_bonus" else 2)
 
-    def test_two_agha_regions_win(self):
+    def test_agha_in_required_regions_wins(self):
         g = self.g
+        need = g.R["agha_regions_to_win"]
+        self.assertEqual(need, 1)  # karar: 1 bolgede Aga yeter
         a = g.players[0]
-        for r in ("huzur", "memur"):
+        regs = list(g.region_streets)[:need]
+        for r in regs[:-1]:
             for i in g.region_streets[r]:
                 g.owner[i] = a.id
+        g.check_win()  # henuz yeterli degil
+        for i in g.region_streets[regs[-1]]:
+            g.owner[i] = a.id
         with self.assertRaises(rs.GameOver) as cm:
             g.check_win()
         self.assertEqual(cm.exception.winner, a)

@@ -12,7 +12,7 @@
   "dolmus_fee": 50,
   "agha_rent_multiplier": 2,
   "agha_defense_bonus": 1,
-  "agha_regions_to_win": 2,
+  "agha_regions_to_win": 1,
   "attack_win_pays_fraction": 0.5,
   "attack_loss_rent_multiplier": 2,
   "sell_fraction": 0.5,

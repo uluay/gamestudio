@@ -1,7 +1,7 @@
 # RACON: Mahalle Senin mi? — Denge Simülasyonu Raporu
 
 **Tarih:** 2026-12-13 · **Kaynak:** Oyun Dokümanı (docx) · **Araç:** `tools/balance-sim/racon_sim.py`
-**Durum:** İlk tur. Bulgular karar bekliyor; hiçbir kural değiştirilmedi.
+**Durum:** Karar alındı (2026-12-13): **"1 bölgede Ağa" kazanma koşulu uygulandı** (`rules.json`: `agha_regions_to_win = 1`). Aşağıdaki bulgular eski kural (2 bölge) ile ölçüldü; yeni kuralın sonuçları en altta.
 
 ## Özet (önce bunu okuyun)
 
@@ -149,3 +149,11 @@ python3 racon_sim.py --suite --games 2000
 - Botlar sezgisel; sonuçlar yön gösterir, kesin değildir. Özellikle karakter payları bot kalitesine duyarlı.
 - Eğlence, gerilim, sosyal etkileşim (blöf, takas pazarlığı) ölçülmedi.
 - Süre tahminleri fiziksel masa varsayımıyla; dijitalde tur sayıları esas alınmalı.
+
+## Karar sonrası ölçüm: "1 bölgede Ağa" (3.000 oyun, 4 oyuncu)
+
+- Oyun uzunluğu: medyan **28 tur** (p10 11, p90 79), oyunların **%100'ü bitiyor**, takılma yok.
+- Sıra avantajı yok: %25,8 / 24,6 / 25,2 / 24,4.
+- Strateji turnuvası: hiç saldırmayan %3,7 (eskiden %0,1), her fırsatta saldıran %22,9, hemen alan %24,4, temkinli alan %23,9. Saldırı hâlâ en iyi seçenek ama artık oyun dışı bırakacak kadar şart değil.
+- **Karakterler (5 oyuncu, adil %20):** Cano 19,6 · Berkcan 9,2 · **Nermin 46,0** · Rıza 17,6 · Şükriye 7,7. Kısa oyunda hareket kontrolü baskın hale geldi; Rıza dengeye yaklaştı. Sıradaki iş: Nermin'i zayıflatmak, Berkcan ve Şükriye'yi güçlendirmek.
+- Ham çıktılar: `raw/new-rule-*.txt`.
