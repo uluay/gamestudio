@@ -1,32 +1,51 @@
 {
-  "_comment": "Racon: Mahalle Senin mi? - temel kurallar. Kaynak: Oyun Dokümanı (2026-12-13). Tüm değerler buradan okunur, kodda sabit değer yok.",
-  "players_min": 2,
-  "players_max": 5,
-  "start_money": 1500,
-  "start_hand": 3,
-  "hand_cap": 5,
-  "otogar_bonus_money": 200,
-  "otogar_bonus_cards": 1,
-  "fatura": 100,
-  "baskin_fine": 50,
-  "dolmus_fee": 50,
-  "agha_rent_multiplier": 2,
-  "agha_defense_bonus": 1,
-  "agha_regions_to_win": 1,
-  "attack_win_pays_fraction": 0.5,
-  "attack_loss_rent_multiplier": 2,
-  "sell_fraction": 0.5,
-  "tekinsizlik_min": 1,
-  "tekinsizlik_max": 6,
-  "himaye_tokens": 2,
-  "himaye_defense_bonus": 2,
-  "dice_sides": 6,
-  "defense_bonus_by_tekinsizlik": {"1": 1, "2": 1, "3": 2, "4": 2, "5": 3, "6": 3},
-  "card_power": {
-    "loud":   {"low": 3, "high": 1},
-    "polite": {"low": 1, "high": 3}
+ "_comment": "Racon: Mahalle Senin mi? - temel kurallar. Kaynak: Oyun Dokümanı (2026-12-13). Tüm değerler buradan okunur, kodda sabit değer yok. Degisiklikler: agha_regions_to_win 2->1; defense_bonus_by_tekinsizlik dokumandaki 1,1,2,2,3,3 yerine 1,1,1,1,2,2 (zar sansi artsin diye, bkz. design/balance/racon-balance-report.md).",
+ "players_min": 2,
+ "players_max": 5,
+ "start_money": 1500,
+ "start_hand": 3,
+ "hand_cap": 5,
+ "otogar_bonus_money": 200,
+ "otogar_bonus_cards": 1,
+ "fatura": 100,
+ "baskin_fine": 50,
+ "dolmus_fee": 50,
+ "agha_rent_multiplier": 2,
+ "agha_defense_bonus": 1,
+ "agha_regions_to_win": 1,
+ "attack_win_pays_fraction": 0.5,
+ "attack_loss_rent_multiplier": 2,
+ "sell_fraction": 0.5,
+ "tekinsizlik_min": 1,
+ "tekinsizlik_max": 6,
+ "himaye_tokens": 2,
+ "himaye_defense_bonus": 2,
+ "dice_sides": 6,
+ "defense_bonus_by_tekinsizlik": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 2,
+  "6": 2
+ },
+ "card_power": {
+  "loud": {
+   "low": 3,
+   "high": 1
   },
-  "card_power_low_max_tekinsizlik": 3,
-  "time_limit_minutes": 90,
-  "time_model_seconds": {"base_turn": 60, "attack": 60, "dedikodu": 15, "trade": 90, "skipped_turn": 15}
+  "polite": {
+   "low": 1,
+   "high": 3
+  }
+ },
+ "card_power_low_max_tekinsizlik": 3,
+ "time_limit_minutes": 90,
+ "time_model_seconds": {
+  "base_turn": 60,
+  "attack": 60,
+  "dedikodu": 15,
+  "trade": 90,
+  "skipped_turn": 15
+ }
 }

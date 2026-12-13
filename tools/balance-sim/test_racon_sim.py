@@ -12,9 +12,10 @@ class TestDocumentTables(unittest.TestCase):
         self.d = rs.load_data()
 
     def win(self, tek, suited):
-        R = self.d["rules"]
+        # Dokumandaki ORIJINAL savunma tablosu (oyun verisi sonradan duzlestirildi)
+        doc_bonus = {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3}
         card = 3 if suited else 1
-        bonus = R["defense_bonus_by_tekinsizlik"][str(tek)]
+        bonus = doc_bonus[tek]
         return rs.p_greater(bonus - card)
 
     def test_win_table_matches_document(self):
@@ -111,7 +112,9 @@ class TestRules(unittest.TestCase):
         g = self.g
         o = next(p for p in g.players if g.C[p.char]["ability"]["type"] != "defense_bonus")
         s = g.region_streets["huzur"][0]
-        base = {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3}
+        base = {int(k): v for k, v in g.R["defense_bonus_by_tekinsizlik"].items()}
+        self.assertEqual(sorted(base), [1, 2, 3, 4, 5, 6])
+        self.assertTrue(all(base[t] <= base[t + 1] for t in range(1, 6)))  # tekinsizlik arttikca azalmaz
         for t, want in base.items():
             g.tek[s] = t
             self.assertEqual(g.defense_base(o, s), want)

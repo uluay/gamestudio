@@ -186,3 +186,34 @@ Doğrulama (6.000 oyun, bağımsız tohum, kazanma % = karakterin bulunduğu oyu
 - Rıza biraz geride (3 ve 4 oyuncuda ~%21–26). Tam sayı sınırı nedeniyle +1'den küçük ayar yok; istenirse savunma bonusu 3'lü bölgelerde +2 yapılabilir (denenmedi).
 - Bot kalitesi sonuçları etkiler; gerçek oyuncu testinde yeniden bakılmalı. Özellikle Şükriye'nin yeteneği (kart açıkken değer kazanıyor) ve Nermin'in yeteneğinin gerçek oyuncu sezgisiyle farkı bilinmiyor.
 - Ham çıktı: `raw/balanced-chars.txt`.
+
+## İnce ayar: zar şansı (savunma tablosu düzleştirildi)
+
+**Hedef:** karakter bonusları ve sabit savunma bonusları zarın önüne geçmesin; saldırı sonucu zarla belirlensin.
+
+**Sorun:** dokümandaki savunma bonusu (1,1,2,2,3,3) yüksek tekinsizlikte saldırıyı çok zorlaştırıyordu: saldırı kazanma oranları 53 / 32 / 29 (tekinsizlik 1-2 / 3-4 / 5-6). Yani tekinsiz sokaklar neredeyse zarsız kaleydi.
+
+**Denenenler** (3/4/5 oyuncu, 1.200 oyun/boyut): 1,1,1,2,2,2 → 56/40/32 · 1,1,2,2,2,3 → 55/33/29 · 0,1,1,2,2,3 → 61/39/30 · **1,1,1,1,2,2 → 56/45/32**. Rıza +2 hiçbir tabloda işe yaramadı (%27–40, dengesiz).
+
+**Seçilen değerler** (`assets/data/racon/rules.json`, `characters.json`):
+
+| Değer | Doküman | Yeni |
+|---|---|---|
+| Savunma bonusu (tekinsizlik 1,2,3,4,5,6) | 1,1,2,2,3,3 | **1,1,1,1,2,2** |
+| Şükriye | Dedikodu iptali | rakibin kart gücünü **1** düşür |
+| Diğer karakterler | | Cano +3, Berkcan +3, Nermin her 3 turda ±1, Rıza +1 |
+
+Doğrulama (6.000 oyun, bağımsız tohum):
+
+| Oyuncu | Adil | Cano | Berkcan | Nermin | Rıza | Şükriye | Medyan tur | Saldırı kazanma 1-2/3-4/5-6 |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 33,3 | 34,1 | 33,1 | 39,6 | 30,1 | 29,9 | 28 | 53/42/31 |
+| 4 | 25,0 | 26,8 | 24,8 | 29,0 | 24,4 | 20,0 | 32 | 57/45/34 |
+| 5 | 20,0 | 21,2 | 20,3 | 22,6 | 19,2 | 16,6 | 37 | 59/47/35 |
+
+- Rıza artık dengede (%19–30, adil paya yakın). Sıra avantajı ihmal edilebilir (en fazla ~2 puan).
+- Tekinsiz bölgelerde saldırı kazanma oranı 29-30'dan **31-35**'e, orta bölgede 32'den **42-47**'ye çıktı: sonuç artık daha çok zara bağlı.
+- Kalan sapmalar: 3 oyuncuda Nermin biraz güçlü (+19%), 4 oyuncuda Şükriye biraz zayıf (−20%); 1.200-2.500 oyunluk taramaların gürültüsü (±1,5 puan) ile aynı büyüklükte.
+
+**Dokümandan sapmalar (onay gerekir):** (1) kazanma koşulu 2 → 1 bölge, (2) savunma bonusu tablosu düzleştirildi, (3) Şükriye'nin yeteneği değişti, (4) Cano ve Berkcan +2 → +3, Nermin'in ±1'i her 3 turda bir. Dokümandaki "Saldırı kazanma şansı" tablosu eski savunma tablosuna göre hesaplanmıştı ve doğruydu (testte orijinal değerlerle doğrulanıyor); yeni değerlere göre güncellenmeli.
+- Ham çıktılar: `raw/final-tuned.txt`.

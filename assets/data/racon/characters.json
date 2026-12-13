@@ -1,5 +1,5 @@
 {
- "_comment": "Her yetenek, sira tekrar gelene kadar bir kez kullanilir. Nermin: her 3. turda. Sukriye: saldiri/savunmada rakibin actigi kartin gucunu 2 dusurur (eski: Dedikodu iptali). Degerler 1 bolgede Aga kuralina gore dengelendi (bkz. design/balance/racon-balance-report.md).",
+ "_comment": "Her yetenek, sira tekrar gelene kadar bir kez kullanilir. Nermin: her 3. turda. Sukriye: saldiri/savunmada rakibin actigi kartin gucunu 1 dusurur (eski: Dedikodu iptali). Degerler 1 bolgede Aga + duzlestirilmis savunma tablosuna gore dengelendi (bkz. design/balance/racon-balance-report.md).",
  "cano": {
   "name": "Adanalı Cano",
   "ability": {
@@ -36,7 +36,7 @@
   "name": "Muhtar Şükriye Teyze",
   "ability": {
    "type": "reduce_opponent_card",
-   "value": 2
+   "value": 1
   }
  }
 }
