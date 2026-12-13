@@ -38,7 +38,11 @@ static func describe(game: RaconGame, e: Dictionary) -> String:
 		"move":
 			return ""
 		"otogar":
-			return "%s Otogar'dan geçti: +%s ve kart." % [who, money(int(e["money"]))]
+			var cards: Array = e["cards"]
+			var extra := ""
+			if not cards.is_empty():
+				extra = " ve kart" if game.players[int(e["player"])].is_bot else " ve «%s»" % game.card_name(String(cards[0]))
+			return "%s Otogar'dan geçti: +%s%s." % [who, money(int(e["money"])), extra]
 		"land":
 			var sq := int(e["square"])
 			return "%s: %s" % [who, game.board.square_name(sq)]
@@ -59,15 +63,18 @@ static func describe(game: RaconGame, e: Dictionary) -> String:
 		"rent":
 			return "%s, %s'a %s kira ödedi." % [who, player_name(game, int(e["owner"])), money(int(e["amount"]))]
 		"attack":
-			return "%s, %s'ya Kültür Şoku saldırısı yaptı! (+%d)" % [
-				player_name(game, int(e["attacker"])), game.board.square_name(int(e["street"])), int(e["power"])]
+			return "%s, «%s» kartını açıp %s'na saldırdı! (+%d)" % [
+				player_name(game, int(e["attacker"])), game.card_name(String(e["card"])),
+				game.board.square_name(int(e["street"])), int(e["power"])]
 		"attack_result":
 			var a := player_name(game, int(e["attacker"]))
 			var d := player_name(game, int(e["defender"]))
 			var line := "Zarlar: %s %d+%d=%d · %s %d+%d=%d" % [
 				a, int(e["attack_roll"]), int(e["attack_mod"]), int(e["attack_roll"]) + int(e["attack_mod"]),
 				d, int(e["defense_roll"]), int(e["defense_mod"]), int(e["defense_roll"]) + int(e["defense_mod"])]
-			return line + (" - %s kazandı!" % a if e["won"] else " - %s savundu!" % d)
+			var dc := String(e["defense_card"])
+			var defense := "%s «%s» kartıyla savundu. " % [d, game.card_name(dc)] if dc != "" else "%s kart açmadı. " % d
+			return defense + line + (" - %s kazandı!" % a if e["won"] else " - %s savundu!" % d)
 		"capture":
 			return "%s sokağı ele geçirdi, %s ödedi." % [who, money(int(e["paid"]))]
 		"attack_penalty":
@@ -76,7 +83,12 @@ static func describe(game: RaconGame, e: Dictionary) -> String:
 			var card := game.dedikodu_card(String(e["card"]))
 			return "Dedikodu (%s): «%s» %s" % [who, String(card.get("name", "")), String(card.get("text", ""))]
 		"card_drawn":
-			return "%s kart çekti." % who if String(e.get("card", "")) != "" else ""
+			var cid := String(e.get("card", ""))
+			if cid == "":
+				return ""
+			if game.players[int(e["player"])].is_bot:
+				return "%s kart çekti." % who
+			return "%s «%s» kartını çekti." % [who, game.card_name(cid)]
 		"card_discarded":
 			return "%s bir kart attı." % who
 		"tek_change":

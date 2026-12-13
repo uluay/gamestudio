@@ -420,3 +420,17 @@ func test_game_bots_finish_many_games_without_errors() -> void:
 			finished += 1
 	# Assert
 	assert_eq(finished, 20)
+
+
+func test_game_attack_option_names_card_to_be_played() -> void:
+	# Arrange
+	var game := _make_game([3, 3])
+	game.streets.set_owner(6, 1)
+	game.players[0].hand.append("G1")
+	_run_until_pending(game)
+	game.submit("roll")
+	# Act
+	_run_until_pending(game)
+	# Assert
+	var label := String(game.pending["options"][1]["label"])
+	assert_true(label.contains(game.card_name("G1")), "saldiri dugmesi acilacak kartin adini gostermeli")

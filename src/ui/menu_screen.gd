@@ -100,16 +100,17 @@ func _build_rows() -> void:
 	_seat_bots.clear()
 	for i in _count:
 		var row := HBoxContainer.new()
-		var dot := ColorRect.new()
-		dot.color = RaconBoardView.player_color(i)
-		dot.custom_minimum_size = Vector2(24, 88)
-		row.add_child(dot)
+		var icon := RaconPawnIcon.new()
+		icon.color = RaconBoardView.player_color(i)
+		row.add_child(icon)
 		var opt := OptionButton.new()
 		opt.custom_minimum_size = Vector2(0, 88)
 		opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for k in _char_ids:
 			opt.add_item(_char_label(k))
 		opt.selected = keep_chars[i] if i < keep_chars.size() else i % _char_ids.size()
+		icon.character_id = _char_ids[opt.selected]
+		opt.item_selected.connect(func(idx: int) -> void: icon.character_id = _char_ids[idx])
 		row.add_child(opt)
 		var bot := CheckButton.new()
 		bot.text = "Bot"

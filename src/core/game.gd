@@ -34,6 +34,7 @@ var effects: Array[Dictionary] = []
 var _events: Array[Dictionary] = []
 var _continuation: Callable
 var _kultur_types: Dictionary = {}  # kart id -> "loud"/"polite"
+var _kultur_names: Dictionary = {}  # kart id -> ad
 var _dedikodu_by_id: Dictionary = {}
 
 
@@ -46,6 +47,7 @@ func _init(game_data: RaconData, setup: Dictionary) -> void:
 	dice = RaconDice.new(int(setup.get("seed", 0)), int(data.rules["dice_sides"]))
 	for card: Dictionary in data.cards["kultur"]:
 		_kultur_types[card["id"]] = card["type"]
+		_kultur_names[card["id"]] = card["name"]
 		kultur_deck.append(card["id"])
 	dice.shuffle(kultur_deck)
 	dedikodu_deck = (data.cards["dedikodu"] as Array).duplicate()
@@ -75,6 +77,11 @@ func current_player() -> PlayerState:
 
 func card_type(card_id: String) -> String:
 	return _kultur_types.get(card_id, "")
+
+
+## Kultur Soku kartinin adi ("Davul Zurna Baskini").
+func card_name(card_id: String) -> String:
+	return String(_kultur_names.get(card_id, card_id))
 
 
 func dedikodu_card(card_id: String) -> Dictionary:
@@ -310,7 +317,8 @@ func _land_street(p: PlayerState, sq: int) -> void:
 			if cut > 0:
 				power -= mini(cut, RaconCardRules.card_power(data.rules, t, tek))
 			var pw := RaconAttackResolver.attacker_win_probability(power, defense_base(owner, sq))
-			opts.append(_opt("attack_" + t, "Saldır: %s kart (+%d, kazanma ~%%%d)" % [_type_label(t), power, roundi(pw * 100)]))
+			opts.append(_opt("attack_" + t, "Saldır: «%s» (%s, +%d, kazanma ~%%%d)" % [
+				card_name(_first_card_of_type(p, t)), _type_label(t), power, roundi(pw * 100)]))
 	_ask(p.id, "rent_or_attack", opts, {"street": sq, "owner": owner_id, "rent": rent}, func(c: String) -> void:
 		if c == "rent":
 			_charge(p, rent, owner_id, "rent")
@@ -384,7 +392,8 @@ func _start_attack(a: PlayerState, o: PlayerState, sq: int, ctype: String) -> vo
 		if b_cut > 0:
 			cp -= mini(b_cut, cp)
 		var pt := RaconAttackResolver.attacker_win_probability(a_mod_eff, base + cp)
-		opts.append(_opt(t, "%s kart aç (+%d, kazanma %%%d)" % [_type_label(t), cp, roundi((1.0 - pt) * 100)]))
+		opts.append(_opt(t, "Aç: «%s» (%s, +%d, kazanma %%%d)" % [
+			card_name(_first_card_of_type(o, t)), _type_label(t), cp, roundi((1.0 - pt) * 100)]))
 	_ask(o.id, "defend", opts, {"attacker": a.id, "street": sq, "attack_power": a_mod_eff, "defense_base": base},
 			func(c: String) -> void: _resolve_attack(a, o, sq, a_mod_eff, a_cut, b_cut, c))
 
@@ -560,6 +569,14 @@ func _hand_types(p: PlayerState) -> Array[String]:
 			out.append(t)
 	out.sort()
 	return out
+
+
+## Elde verilen tipteki ilk kart; saldiri/savunmada acilacak olan budur.
+func _first_card_of_type(p: PlayerState, ctype: String) -> String:
+	for c in p.hand:
+		if card_type(c) == ctype:
+			return c
+	return ""
 
 
 func _take_card_of_type(p: PlayerState, ctype: String) -> String:
