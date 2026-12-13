@@ -18,7 +18,8 @@
 | ---- | ---- |
 | **Tür** | 2.5D yana kaydırmalı beat 'em up |
 | **Platform** | Android |
-| **Oyuncu sayısı** | **Tek cihaz, tek oyuncu.** İlk sürüm tek oyunculu, dokunmatik kontrollüdür. 2-4 kişilik eşli oyun yalnızca **çevrimiçi** olarak, sonraki aşamada eklenecek (her oyuncu kendi cihazında). Yerel (aynı cihazda) eşli oyun yok. |
+| **Kahraman seçimi** | Klasik beat 'em up gibi bölüm başında seçilir. Oyun sırasında istenen an ekipteki başka kahramana geçilebilir (bırakılan kahraman bot olur). |
+| **Oyuncu sayısı** | **Tek cihaz, tek oyuncu.** İlk sürüm tek oyunculu, dokunmatik kontrollüdür. 2-4 kişilik eşli oyun yalnızca **çevrimiçi** olarak, sonraki aşamada eklenecek (her oyuncu kendi cihazında). Çevrimiçi eşli oyunda aynı kahraman birden çok oyuncu tarafından seçilebilir, renk paletiyle ayırt edilir. Yerel (aynı cihazda) eşli oyun yok. |
 | **Ton** | Renkli, mizahlı dövüş filmi |
 | **Sanat tarzı** | Elle boyanmış görünümlü, sade şekilli stilize çizgi film. Karakterler Tripo ile üretilir, Blender'da iskeletlenir. |
 | **Bölüm süresi** | Bölüm 1 için hedef 10-12 dakika |
@@ -33,7 +34,7 @@
 ## Oyun Sütunları
 
 1. **Her kahramanın farklı bir oyun tarzı var.** Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.
-2. **Her düşman farklı bir cevap ister.** Tek tuşa basarak ilerlemek işe yaramaz.
+2. **Her düşman farklı bir cevap ister.** Tek tuşa basarak ilerlemek işe yaramaz. Oyuncu ihtiyaca göre kahramanını değiştirir.
 3. **Birlikte oynamak ödüllendirilir.** İkili hareketler kahramanları birbirine bağlar.
 4. **Renkli ve komik.** Zorluk ve ton dövüş filmi tadındadır, ağır değildir.
 

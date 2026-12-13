@@ -30,6 +30,10 @@ Stylized cartoon anthropomorphic red-crowned crane, female, full body, standing 
 Stylized cartoon anthropomorphic monkey, male, full body, standing on two legs, symmetrical T-pose, empty hands. Small wiry body, long arms, big ears, long curled tail held away from the legs. Cheeky grin. Orange short hooded vest, patched dark blue shorts, belt with several stolen coin pouches, bare feet. Hand-painted game style, clean simple shapes, beat 'em up hero.
 ```
 
+## Renk paletleri
+
+Çevrimiçi eşli oyunda aynı kahramanı birden çok oyuncu seçebilir. Her kahraman için model aynı kalır, yalnızca renk paleti (palette swap) değişir. Bu yüzden Tripo modellerinde renkler ayrı materyal/doku bölgeleri olarak ayrıştırılabilir olmalı. Palet sayısı **[TBD]**, en az 4.
+
 ## Silahlar
 
 Silahları ayrı üret ve Blender'da ele yerleştir. Miko'nun kancalı ipinde yalnızca kancayı Tripo'da üret, ipi Blender'da yap. Raya'nın pençeleri karakter modelinin parçasıdır.

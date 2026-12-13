@@ -6,7 +6,7 @@
 
 ## 1. Genel Bakış
 
-Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. İlk sürümde oyun tek oyunculudur (tek cihaz, tek oyuncu): oyuncu bir kahramanı yönetir, diğer üçü bot olarak ekibe eşlik eder. Eşli oyun (2-4 kişi) yalnızca çevrimiçi olarak sonra eklenecektir.
+Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. İlk sürümde oyun tek oyunculudur (tek cihaz, tek oyuncu): oyuncu bir kahramanı yönetir, diğer üçü bot olarak ekibe eşlik eder. Oyuncu kahramanını başta seçer (klasik beat 'em up gibi) ve oyun sırasında istediği an yönettiği kahramanı değiştirebilir. Eşli oyun (2-4 kişi) yalnızca çevrimiçi olarak sonra eklenecektir.
 
 ## 2. Oyuncu Fantezisi
 
@@ -50,7 +50,19 @@ Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kur
 - Her bot kendi kahramanının rolüne göre davranır: Bao yakın durur ve tutup fırlatır, Raya sürüye dalar, Suna uzaktan ve havadan destek verir, Miko uzak düşmanı çekip kaçar.
 - Botlar oyuncunun yerini kapmamalı: düşmanları öldürmede aşırı baskın olmamalı ve oyuncuyu hedef için ezmemeli. Bot hasar ve etkinlik çarpanı **[TBD]**.
 - Botlar oyuncuyla ikili hareketleri yapabilir (ör. Bao botu oyuncu Miko'yu fırlatır ya da oyuncu Bao botu, bot Miko'yu fırlatır). Başlatma kuralı **[TBD]**.
-- Bölüm 1'de Raya ve Suna hikayede sonradan katılır, bot olarak da o noktada ekibe girer. Oyuncunun kahraman seçimi (başta seçim mi, hikayede sabit mi) **[TBD]**.
+- Bölüm 1'de Raya ve Suna hikayede sonradan katılır, bot olarak da o noktada ekibe girer. Henüz katılmamış kahramana geçilemez (kilitli görünür).
+
+#### Kahraman seçimi ve anlık geçiş
+
+- **Başlangıç seçimi:** Oyuncu, bölüme başlamadan önce dört kahramandan birini seçer.
+- **Anlık geçiş:** Oyuncu savaş sırasında istediği an, ekipteki başka bir kahramana geçip onu yönetebilir. Yönetilen kahraman oyuncunun kontrolüne girer, bırakılan kahraman bot olur. Geçiş girdisi (kahraman portresine dokunma, kaydırma vb.) **[TBD]**.
+- Geçiş sırasında kahramanın can, süper saldırı doluluğu, bekleme süreleri ve konumu korunur. Her kahramanın durumu ayrı tutulur.
+- Geçiş kuralları (bekleme süresi, saldırı sırasında geçiş serbest mi, geçişte kısa dokunulmazlık) **[TBD]**. Amaç: geçişi serbest tutmak ama "saldır, geç, saldır" ile zayıf yanları (Bao'nun toparlanması, Raya'nın saldırı sonrası açıklığı) bedelsiz atlatmayı engellemek.
+
+#### Çok oyunculu (çevrimiçi, gelecek)
+
+- Çevrimiçi eşli oyunda **birden çok oyuncu aynı kahramanı aynı anda seçebilir.** Ayırt etmek için kahraman başına **alternatif renk paleti** (palette swap) kullanılır. Oyuncu sayısı kadar palet gerekir, örnek: 4 oyuncu = en az 4 palet. Palet sayısı ve seçimi **[TBD]**.
+- Tek oyunculu modda her kahraman bir kez bulunur (oyuncu + 3 bot).
 
 ### 3.5 İkili hareketler
 
@@ -79,7 +91,10 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 
 - Suna'nın Rüzgar Perdesi, fırlatılan bir **düşmanı** mı, **eşyayı** mı, yoksa her ikisini mi geri yollar? Kesinleştirilmeli.
 - Bao, Miko'yu fırlatırken Miko'nun Kanca Çekişi ya da süper saldırısı sürüyorsa ne olur?
-- Oyuncunun seçtiği kahramanın botu olur mu? (Hayır: her kahraman bir kez, oyuncunun seçtiği hariç üçü bot.)
+- Oyuncunun seçtiği kahramanın botu olur mu? (Hayır: tek oyunculuda her kahraman bir kez, oyuncunun yönettiği hariç üçü bot.)
+- Oyuncu bir kahramanı mid-combo, tutarken ya da süper saldırı sırasında bırakırsa ne olur? (Önerilen: eylem biter, kontrol bota geçer.) **[TBD]**
+- Düşmüş (canı bitmiş) bir kahramana geçilemez. Oyuncunun yönettiği kahraman düşerse hayatta kalan en yakın kahramana otomatik geçilir. Hepsi düşerse oyun biter.
+- Bot, oyuncunun az önce bıraktığı kahramanın ortasında kalan bir eylemi (ör. havada atılış) devralır mı?
 - Bot düşerse (can biter) ne olur? Oyuncu onu canlandırabilir mi? **[TBD]**
 - Bot, oyuncunun hedeflediği düşmanı kapar ya da fırlatılan düşmana çarparsa dost ateşi var mı?
 - Bir oyuncu düşerse (can biter) ekip nasıl devam eder: canlanma kuralı **[TBD]**.
@@ -105,6 +120,8 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 | Çarpan eğrileri, can, hız, menzil taban değerleri | - | [TBD] |
 | Özel hareket bekleme / kaynak maliyeti | - | [TBD] |
 | Süper saldırı doldurma hızı | - | [TBD] |
+| Geçiş bekleme süresi, geçiş dokunulmazlığı (etkisi: zayıf yanların atlatılması, akıcılık) | Kahraman geçişi | [TBD] |
+| Renk paleti sayısı (kahraman başına) | Çevrimiçi eşli oyun | [TBD], en az 4 |
 | Zayıf yan süreleri (Bao toparlanma, Raya açık kalma) | Zayıf yan | [TBD] |
 
 Tüm değerler harici veri dosyasında tutulacaktır (kodda sabit değer yok).
@@ -115,6 +132,10 @@ Tüm değerler harici veri dosyasında tutulacaktır (kodda sabit değer yok).
 - [ ] Güç/Hız/Dayanıklılık/Menzil sıralaması oyunda ölçülebilir olarak tablodaki sıralamayla uyuşur (ör. Bao en yavaş, Miko en hızlı; Suna en uzun menzilli).
 - [ ] Her zayıf yan oyunda gözlemlenebilir (Bao toparlanma süresi, Raya saldırı sonrası açık kalma penceresi, Suna ve Miko'nun düşük can/hasarı).
 - [ ] Bao-Miko ve Suna-Raya ikili hareketleri tetiklenir. Rüzgarlı atılış mesafesi tek atılışın 2 katıdır (test ile doğrulanır).
+- [ ] Oyuncu bölüm başında dört kahramandan birini seçer.
+- [ ] Oyuncu savaş sırasında istediği an katılmış başka bir kahramana geçer. Bırakılan kahraman bot olur. Her kahramanın canı ve süper saldırı durumu geçişte korunur.
+- [ ] Henüz katılmamış kahramana geçilemez. Düşmüş kahramana geçilemez.
+- [ ] (Çevrimiçi eşli oyun eklenince) Aynı kahramanı seçen iki oyuncu farklı renk paletiyle ayırt edilir.
 - [ ] Oyuncu bir kahraman seçip yönetir. Diğer üç kahraman bot olarak aynı sahnede savaşır ve her biri rolüne uygun davranır (Bao yakın/tutma, Suna uzak/hava vb.).
 - [ ] Bot, oyuncuyu çevresinde sıkıştırmaz ve oyuncunun yarısından fazla öldürmeyi yapmaz (oyun testiyle doğrulanır, eşik [TBD]).
 - [ ] Tek oyuncu, dokunmatik kontrolle tüm kahraman eylemlerini (kombo, fırlatma, özel hareket, süper saldırı) kullanabilir.
