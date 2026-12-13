@@ -1,0 +1,30 @@
+### V0 taban
+Bitis: agha 86.9%, stall 13.1%
+Tur sayisi p10/p50/p90: 47 / 168 / 400   Sure(dk) p10/p50/p90: 214 / 767 / 1747
+Sira (1. oyuncu -> son) kazanma %%: 26.7 26.2 24.4 22.8   (adil: 25.0)
+Karakter kazanma %%: cano 27.7, berkcan 14.4, nermin 23.4, riza 30.1, sukriye 4.4
+### V1 tek bolgede Aga yeter (agha_regions_to_win=1)
+Bitis: agha 100.0%
+Tur sayisi p10/p50/p90: 11 / 28 / 76   Sure(dk) p10/p50/p90: 50 / 128 / 354
+Sira (1. oyuncu -> son) kazanma %%: 24.7 25.3 26.2 23.8   (adil: 25.0)
+Karakter kazanma %%: cano 20.5, berkcan 11.3, nermin 42.4, riza 16.2, sukriye 9.6
+### V2 Otogar 200->100, Fatura 100->200
+Bitis: agha 99.4%, last 0.2%, stall 0.4%
+Tur sayisi p10/p50/p90: 37 / 77 / 162   Sure(dk) p10/p50/p90: 167 / 321 / 618
+Sira (1. oyuncu -> son) kazanma %%: 24.2 26.5 25.5 23.8   (adil: 25.0)
+Karakter kazanma %%: cano 10.8, berkcan 9.0, nermin 63.6, riza 11.5, sukriye 5.0
+### V3 V1 + V2
+Bitis: agha 100.0%
+Tur sayisi p10/p50/p90: 11 / 28 / 62   Sure(dk) p10/p50/p90: 52 / 130 / 279
+Sira (1. oyuncu -> son) kazanma %%: 24.8 27.2 23.4 24.7   (adil: 25.0)
+Karakter kazanma %%: cano 17.3, berkcan 11.5, nermin 48.8, riza 13.7, sukriye 8.7
+### V4 V1 + saldiri kaybi cezasi 3x kira
+Bitis: agha 100.0%
+Tur sayisi p10/p50/p90: 11 / 29 / 77   Sure(dk) p10/p50/p90: 48 / 132 / 346
+Sira (1. oyuncu -> son) kazanma %%: 26.7 24.5 25.3 23.5   (adil: 25.0)
+Karakter kazanma %%: cano 23.2, berkcan 14.7, nermin 38.8, riza 14.5, sukriye 8.8
+### V5 V3 + kart elde max 3
+Bitis: agha 100.0%
+Tur sayisi p10/p50/p90: 11 / 28 / 64   Sure(dk) p10/p50/p90: 48 / 128 / 280
+Sira (1. oyuncu -> son) kazanma %%: 23.0 25.8 25.8 25.5   (adil: 25.0)
+Karakter kazanma %%: cano 13.8, berkcan 12.7, nermin 50.8, riza 13.7, sukriye 9.1

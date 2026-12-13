@@ -1,0 +1,17 @@
+
+=== Ozel calistirma  (3000 oyun, 4 oyuncu) ===
+Bitis: agha 86.4%, stall 13.6%
+Tur sayisi p10/p50/p90: 42 / 158 / 400   Sure(dk) p10/p50/p90: 197 / 714 / 1755
+Sira (1. oyuncu -> son) kazanma %%: 26.5 25.5 24.0 24.0   (adil: 25.0)
+Karakter kazanma %%: cano 20.8, berkcan 19.9, nermin 24.3, riza 30.2, sukriye 4.8
+Oyun basina: saldiri 72.1 (kazanma 38%), kira odemesi 194.8, takas 0.0, zorla satis 0.08, iflas 0.02, deste karisimi 7.14
+Saldiri kazanma % (tekinsizlik 1-2 / 3-4 / 5-6): 51 / 31 / 28
+Ilk Aga olusumu: oyunlarin 100%'inde, medyan tur 28
+Tur 5/10/20/40'ta ort. para ve sahipli sokak orani: 5: 942 / 47%; 10: 800 / 75%; 20: 886 / 95%; 40: 1469 / 100%
+Bolge: bankadan alinan / alinamayan (para yetmedi) / sezgiyle gecilen / saldiriyla el degistiren (oyun basina)
+  huzur    3.02 / 0.00 / 0.00 / 5.75
+  memur    3.02 / 0.00 / 0.00 / 8.15
+  sanayi   3.01 / 0.01 / 0.02 / 5.71
+  cikmaz   3.00 / 0.04 / 0.05 / 5.09
+  kopru    3.00 / 0.10 / 0.08 / 1.58
+  tepe     2.98 / 0.34 / 0.18 / 0.92

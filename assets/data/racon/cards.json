@@ -1,0 +1,346 @@
+{
+ "kultur": [
+  {
+   "id": "G1",
+   "name": "Davul Zurna Baskını",
+   "type": "loud",
+   "text": "Sabah 8'de kapının önündeyiz."
+  },
+  {
+   "id": "G2",
+   "name": "Balkonda Mangal",
+   "type": "loud",
+   "text": "Duman yedi kat yukarı çıktı."
+  },
+  {
+   "id": "G3",
+   "name": "Gece 3 Halayı",
+   "type": "loud",
+   "text": "Halaya girmeyen uyuyamıyor."
+  },
+  {
+   "id": "G4",
+   "name": "Düğün Konvoyu",
+   "type": "loud",
+   "text": "14 araba, tek korna ritmi."
+  },
+  {
+   "id": "G5",
+   "name": "Zorla Şalgam",
+   "type": "loud",
+   "text": "Acılı. İtiraz kabul edilmiyor."
+  },
+  {
+   "id": "G6",
+   "name": "Tüplü Hoparlör",
+   "type": "loud",
+   "text": "Camlar bas vuruyor."
+  },
+  {
+   "id": "G7",
+   "name": "Megafonlu Domatesçi",
+   "type": "loud",
+   "text": "\"Domatese gel!\" 40 kez."
+  },
+  {
+   "id": "G8",
+   "name": "Sünnet Alayı",
+   "type": "loud",
+   "text": "At, davul, pelerin, kalabalık."
+  },
+  {
+   "id": "G9",
+   "name": "Mahalle Maçı",
+   "type": "loud",
+   "text": "Penaltı tartışması üç gün sürdü."
+  },
+  {
+   "id": "G10",
+   "name": "Habersiz Akraba",
+   "type": "loud",
+   "text": "27 kişi yatıya geldi."
+  },
+  {
+   "id": "G11",
+   "name": "Karpuz Kamyonu",
+   "type": "loud",
+   "text": "Anons sesi, kesmece garantili."
+  },
+  {
+   "id": "G12",
+   "name": "Pazar Matkabı",
+   "type": "loud",
+   "text": "Tek delik açılacaktı, üç saat oldu."
+  },
+  {
+   "id": "G13",
+   "name": "Tavla Turnuvası",
+   "type": "loud",
+   "text": "Pul sesi makineli tüfek gibi."
+  },
+  {
+   "id": "G14",
+   "name": "Asker Uğurlaması",
+   "type": "loud",
+   "text": "Bütün sokak omuzlarda."
+  },
+  {
+   "id": "G15",
+   "name": "Kebapçı Açılışı",
+   "type": "loud",
+   "text": "Balon, palyaço ve soğan dumanı."
+  },
+  {
+   "id": "K1",
+   "name": "Köprü Altında Yoga",
+   "type": "polite",
+   "text": "\"Şimdi herkes aşağı bakan köpek.\""
+  },
+  {
+   "id": "K2",
+   "name": "Racona Keman",
+   "type": "polite",
+   "text": "Tehdidin ortasında fon müziği."
+  },
+  {
+   "id": "K3",
+   "name": "Duygunu Anlıyorum",
+   "type": "polite",
+   "text": "\"Sence bu öfke nereden geliyor kardeşim?\""
+  },
+  {
+   "id": "K4",
+   "name": "Glütensiz Simit Standı",
+   "type": "polite",
+   "text": "Susamı bile organik."
+  },
+  {
+   "id": "K5",
+   "name": "Yulaf Sütlü Türk Kahvesi",
+   "type": "polite",
+   "text": "Kahvehanede çıt çıkmıyor."
+  },
+  {
+   "id": "K6",
+   "name": "Kitap Kulübü",
+   "type": "polite",
+   "text": "Bu hafta 600 sayfa, tartışma zorunlu."
+  },
+  {
+   "id": "K7",
+   "name": "Kavga Randevusu",
+   "type": "polite",
+   "text": "\"Perşembe 14.30 sana uyar mı?\""
+  },
+  {
+   "id": "K8",
+   "name": "Nefes Egzersizi",
+   "type": "polite",
+   "text": "Dört sayıp al, altı sayıp ver."
+  },
+  {
+   "id": "K9",
+   "name": "Seramik Atölyesi",
+   "type": "polite",
+   "text": "Muştalar kil kalıbına dönüştü."
+  },
+  {
+   "id": "K10",
+   "name": "40 Slaytlık Sunum",
+   "type": "polite",
+   "text": "Racon artık pasta grafikli."
+  },
+  {
+   "id": "K11",
+   "name": "Site Genel Kurulu",
+   "type": "polite",
+   "text": "Gündem 17 madde, tutanak tutuluyor."
+  },
+  {
+   "id": "K12",
+   "name": "El Yazısı Teşekkür",
+   "type": "polite",
+   "text": "Kabadayı ne yapacağını bilemedi."
+  },
+  {
+   "id": "K13",
+   "name": "Kedi Evi Kermesi",
+   "type": "polite",
+   "text": "Herkes kurabiye satmak zorunda."
+  },
+  {
+   "id": "K14",
+   "name": "Sessiz Sinema Gecesi",
+   "type": "polite",
+   "text": "Bağırmak yasak."
+  },
+  {
+   "id": "K15",
+   "name": "Tabakla Börek",
+   "type": "polite",
+   "text": "Tabağı boş gönderemezsin."
+  }
+ ],
+ "dedikodu": [
+  {
+   "id": "D1",
+   "name": "Annen aradı, herkes duydu.",
+   "effect": "no_defense_bonus_own_most_uncanny",
+   "value": 0,
+   "valence": "bad",
+   "text": "Sıran tekrar gelene kadar en tekinsiz sokağın savunma bonusu alamaz."
+  },
+  {
+   "id": "D2",
+   "name": "Düğün konvoyu yolu kapattı.",
+   "effect": "move_cap",
+   "value": 4,
+   "valence": "neutral",
+   "text": "Sıran tekrar gelene kadar kimse 4 kareden fazla ilerleyemez."
+  },
+  {
+   "id": "D3",
+   "name": "Üçüncü nesil kahveci açıldı.",
+   "effect": "tek_down_own",
+   "value": 1,
+   "valence": "bad",
+   "text": "Bir sokağının tekinsizliği 1 düşer."
+  },
+  {
+   "id": "D4",
+   "name": "Sokak lambaları patladı.",
+   "effect": "tek_up_chosen",
+   "value": 1,
+   "valence": "good",
+   "text": "Seçtiğin bir sokağın tekinsizliği 1 artar."
+  },
+  {
+   "id": "D5",
+   "name": "Emlakçı buraya \"nezih\" demiş.",
+   "effect": "bank_gain",
+   "value": 100,
+   "valence": "good",
+   "text": "Bankadan 100 al."
+  },
+  {
+   "id": "D6",
+   "name": "Elektrikler kesildi.",
+   "effect": "no_attack",
+   "value": 0,
+   "valence": "neutral",
+   "text": "Sıran tekrar gelene kadar şok saldırısı yapılamaz."
+  },
+  {
+   "id": "D7",
+   "name": "Komşu teyze tabak gönderdi.",
+   "effect": "draw_kultur",
+   "value": 1,
+   "valence": "good",
+   "text": "1 Kültür Şoku kartı çek."
+  },
+  {
+   "id": "D8",
+   "name": "Tabağı boş geri verdin.",
+   "effect": "discard_kultur",
+   "value": 1,
+   "valence": "bad",
+   "text": "1 Kültür Şoku kartı at."
+  },
+  {
+   "id": "D9",
+   "name": "Adın \"efendi çocuk\"a çıktı.",
+   "effect": "next_attack_mod",
+   "value": -1,
+   "valence": "bad",
+   "text": "Sonraki saldırında -1."
+  },
+  {
+   "id": "D10",
+   "name": "Kahvede racon hikâyen anlatılıyor.",
+   "effect": "next_attack_mod",
+   "value": 1,
+   "valence": "good",
+   "text": "Sonraki saldırında +1."
+  },
+  {
+   "id": "D11",
+   "name": "Arabayı pazar yerine park ettin.",
+   "effect": "pay_bank",
+   "value": 50,
+   "valence": "bad",
+   "text": "50 öde."
+  },
+  {
+   "id": "D12",
+   "name": "Altın günü sırası sende.",
+   "effect": "collect_from_each",
+   "value": 30,
+   "valence": "good",
+   "text": "Diğer her oyuncudan 30 al."
+  },
+  {
+   "id": "D13",
+   "name": "Akraba ziyareti uzadı.",
+   "effect": "skip_next_turn",
+   "value": 0,
+   "valence": "bad",
+   "text": "Bir sonraki sıranı pas geç."
+  },
+  {
+   "id": "D14",
+   "name": "Dolmuşçu seni tanıdı.",
+   "effect": "free_dolmus_forward",
+   "value": 0,
+   "valence": "neutral",
+   "text": "İleri yöndeki ilk Dolmuş Durağı'na bedava git."
+  },
+  {
+   "id": "D15",
+   "name": "Biri seni ihbar etmiş.",
+   "effect": "go_karakol",
+   "value": 0,
+   "valence": "bad",
+   "text": "Karakola git: 50 öde ya da 1 tur bekle."
+  },
+  {
+   "id": "D16",
+   "name": "Arkadaşına kefil oldun.",
+   "effect": "pay_bank",
+   "value": 100,
+   "valence": "bad",
+   "text": "Bankaya 100 öde."
+  },
+  {
+   "id": "D17",
+   "name": "Unutulan borç hatırlandı.",
+   "effect": "collect_from_right",
+   "value": 80,
+   "valence": "good",
+   "text": "Sağındaki oyuncudan 80 al."
+  },
+  {
+   "id": "D18",
+   "name": "Belediye asfalt döktü.",
+   "effect": "advance_to_start",
+   "value": 0,
+   "valence": "good",
+   "text": "Otogar'a ilerle, 200 ve 1 kart al."
+  },
+  {
+   "id": "D19",
+   "name": "Laf taşıyan çırak.",
+   "effect": "steal_card_from_left",
+   "value": 1,
+   "valence": "good",
+   "text": "Solundaki oyuncudan görmeden 1 kart çek."
+  },
+  {
+   "id": "D20",
+   "name": "Büyük Racon Bodrum'dan aradı.",
+   "effect": "himaye_token",
+   "value": 0,
+   "valence": "good",
+   "text": "Bir sokağına himaye jetonu koy: sonraki savunmasında +2, sonra kalkar."
+  }
+ ]
+}

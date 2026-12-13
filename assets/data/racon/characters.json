@@ -1,0 +1,47 @@
+{
+ "_comment": "Her yetenek, sira tekrar gelene kadar bir kez kullanilir. Nermin: her 3. turda. Sukriye: saldiri/savunmada rakibin actigi kartin gucunu 1 dusurur (eski: Dedikodu iptali). Degerler 1 bolgede Aga + duzlestirilmis savunma tablosuna gore dengelendi (bkz. design/balance/racon-balance-report.md).",
+ "cano": {
+  "name": "Adanalı Cano",
+  "short_name": "Cano",
+  "ability": {
+   "type": "card_bonus",
+   "card_type": "loud",
+   "value": 3
+  }
+ },
+ "berkcan": {
+  "name": "Plaza Çocuğu Berkcan",
+  "short_name": "Berkcan",
+  "ability": {
+   "type": "card_bonus",
+   "card_type": "polite",
+   "value": 3
+  }
+ },
+ "nermin": {
+  "name": "Dolmuşçu Nermin",
+  "short_name": "Nermin",
+  "ability": {
+   "type": "move_adjust",
+   "value": 1,
+   "every": 3,
+   "forward_only": false
+  }
+ },
+ "riza": {
+  "name": "Emekli Kabadayı Rıza",
+  "short_name": "Rıza",
+  "ability": {
+   "type": "defense_bonus",
+   "value": 1
+  }
+ },
+ "sukriye": {
+  "name": "Muhtar Şükriye Teyze",
+  "short_name": "Şükriye",
+  "ability": {
+   "type": "reduce_opponent_card",
+   "value": 1
+  }
+ }
+}

@@ -1,0 +1,6 @@
+Taban                                    cano 22.4 berkcan 13.9 nermin 18.6 riza 41.3 sukriye 3.8  | yayilim (max-min) 37.6  adil 20.0
+Cano +1, Berkcan +1                      cano 17.0 berkcan 8.3 nermin 23.2 riza 47.3 sukriye 4.2  | yayilim (max-min) 43.0  adil 20.0
+Riza 0 (yetenek yok)                     cano 34.8 berkcan 20.1 nermin 34.1 riza 4.7 sukriye 6.2  | yayilim (max-min) 30.1  adil 20.0
+Cano +1, Berkcan +2->3                   cano 15.7 berkcan 22.4 nermin 17.6 riza 39.4 sukriye 4.9  | yayilim (max-min) 34.5  adil 20.0
+Nermin +-2                               cano 19.8 berkcan 13.5 nermin 22.5 riza 40.9 sukriye 3.3  | yayilim (max-min) 37.6  adil 20.0
+Cano +1, Berkcan +1, Riza 0, Nermin +-2  cano 25.1 berkcan 10.6 nermin 51.5 riza 4.5 sukriye 8.3  | yayilim (max-min) 47.1  adil 20.0

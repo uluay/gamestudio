@@ -1,0 +1,227 @@
+{
+ "_comment": "32 kare, Otogar'dan saat yonunde. Bolge degerleri dokumandaki Mahalleler tablosundan.",
+ "regions": {
+  "huzur": {
+   "name": "Huzur Sitesi",
+   "tekinsizlik": 1,
+   "price": 100,
+   "rent": 10,
+   "agha_rent": 20
+  },
+  "memur": {
+   "name": "Memur Evleri",
+   "tekinsizlik": 2,
+   "price": 160,
+   "rent": 20,
+   "agha_rent": 40
+  },
+  "sanayi": {
+   "name": "Sanayi Arkası",
+   "tekinsizlik": 3,
+   "price": 220,
+   "rent": 35,
+   "agha_rent": 70
+  },
+  "cikmaz": {
+   "name": "Çıkmaz Sokak",
+   "tekinsizlik": 4,
+   "price": 300,
+   "rent": 55,
+   "agha_rent": 110
+  },
+  "kopru": {
+   "name": "Köprü Altı",
+   "tekinsizlik": 5,
+   "price": 380,
+   "rent": 80,
+   "agha_rent": 160
+  },
+  "tepe": {
+   "name": "Tekinsiz Tepe",
+   "tekinsizlik": 6,
+   "price": 500,
+   "rent": 120,
+   "agha_rent": 240
+  }
+ },
+ "squares": [
+  {
+   "index": 0,
+   "type": "start",
+   "name": "Otogar"
+  },
+  {
+   "index": 1,
+   "type": "street",
+   "name": "Manolya Sokak",
+   "region": "huzur"
+  },
+  {
+   "index": 2,
+   "type": "dedikodu",
+   "name": "Dedikodu"
+  },
+  {
+   "index": 3,
+   "type": "street",
+   "name": "B Blok",
+   "region": "huzur"
+  },
+  {
+   "index": 4,
+   "type": "street",
+   "name": "Aidat Meydanı",
+   "region": "huzur"
+  },
+  {
+   "index": 5,
+   "type": "fatura",
+   "name": "Fatura"
+  },
+  {
+   "index": 6,
+   "type": "street",
+   "name": "Lojman Yolu",
+   "region": "memur"
+  },
+  {
+   "index": 7,
+   "type": "street",
+   "name": "Emekli Parkı",
+   "region": "memur"
+  },
+  {
+   "index": 8,
+   "type": "karakol",
+   "name": "Karakol"
+  },
+  {
+   "index": 9,
+   "type": "street",
+   "name": "Dosya Sokak",
+   "region": "memur"
+  },
+  {
+   "index": 10,
+   "type": "kart",
+   "name": "Kart Destesi"
+  },
+  {
+   "index": 11,
+   "type": "dolmus",
+   "name": "Dolmuş Durağı"
+  },
+  {
+   "index": 12,
+   "type": "street",
+   "name": "Balatacı Sokak",
+   "region": "sanayi"
+  },
+  {
+   "index": 13,
+   "type": "street",
+   "name": "Lastikçi Köşesi",
+   "region": "sanayi"
+  },
+  {
+   "index": 14,
+   "type": "dedikodu",
+   "name": "Dedikodu"
+  },
+  {
+   "index": 15,
+   "type": "street",
+   "name": "Parçacı Pasajı",
+   "region": "sanayi"
+  },
+  {
+   "index": 16,
+   "type": "cay",
+   "name": "Çay Ocağı"
+  },
+  {
+   "index": 17,
+   "type": "street",
+   "name": "Kapalı Yol",
+   "region": "cikmaz"
+  },
+  {
+   "index": 18,
+   "type": "dedikodu",
+   "name": "Dedikodu"
+  },
+  {
+   "index": 19,
+   "type": "street",
+   "name": "Tekel Önü",
+   "region": "cikmaz"
+  },
+  {
+   "index": 20,
+   "type": "street",
+   "name": "Sönük Lamba",
+   "region": "cikmaz"
+  },
+  {
+   "index": 21,
+   "type": "fatura",
+   "name": "Fatura"
+  },
+  {
+   "index": 22,
+   "type": "street",
+   "name": "Hurdacı Durağı",
+   "region": "kopru"
+  },
+  {
+   "index": 23,
+   "type": "street",
+   "name": "Yankılı Geçit",
+   "region": "kopru"
+  },
+  {
+   "index": 24,
+   "type": "baskin",
+   "name": "Baskın"
+  },
+  {
+   "index": 25,
+   "type": "street",
+   "name": "Karanlık Ayak",
+   "region": "kopru"
+  },
+  {
+   "index": 26,
+   "type": "kart",
+   "name": "Kart Destesi"
+  },
+  {
+   "index": 27,
+   "type": "dolmus",
+   "name": "Dolmuş Durağı"
+  },
+  {
+   "index": 28,
+   "type": "street",
+   "name": "Yokuş Başı",
+   "region": "tepe"
+  },
+  {
+   "index": 29,
+   "type": "street",
+   "name": "Viran Konak",
+   "region": "tepe"
+  },
+  {
+   "index": 30,
+   "type": "dedikodu",
+   "name": "Dedikodu"
+  },
+  {
+   "index": 31,
+   "type": "street",
+   "name": "Racon Zirvesi",
+   "region": "tepe"
+  }
+ ]
+}
