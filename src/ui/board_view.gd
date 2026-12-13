@@ -413,6 +413,8 @@ func _draw_duel(inner: Rect2, c: float, font: Font) -> void:
 			Color.WHITE)
 	draw_string(font, Vector2(right.position.x, dy + ds + fs * 1.1), "= %d" % dt, HORIZONTAL_ALIGNMENT_CENTER, right.size.x, fs,
 			Color.WHITE)
+	draw_string(font, Vector2(inner.position.x, dy + ds + fs * 2.3), "Açılan kartlar elden gider.", HORIZONTAL_ALIGNMENT_CENTER,
+			inner.size.x, int(fs * 0.75), Color("8d99ae"))
 	var won: bool = _duel["won"]
 	var winner := a if won else d
 	var msg := ("%s SOKAĞI ALDI!" if won else "%s SAVUNDU!") % RaconEventText.player_name(game, winner).to_upper()

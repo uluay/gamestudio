@@ -434,3 +434,18 @@ func test_game_attack_option_names_card_to_be_played() -> void:
 	# Assert
 	var label := String(game.pending["options"][1]["label"])
 	assert_true(label.contains(game.card_name("G1")), "saldiri dugmesi acilacak kartin adini gostermeli")
+
+
+func test_game_fatura_emits_payment_event() -> void:
+	# Arrange: 0 -> 5 (Fatura)
+	var game := _make_game([2, 3])
+	_run_until_pending(game)
+	game.submit("roll")
+	# Act
+	var events := _run_until_pending(game)
+	# Assert
+	var found := false
+	for e in events:
+		if e["type"] == "payment" and e["reason"] == "fatura" and int(e["amount"]) == 100:
+			found = true
+	assert_true(found, "Fatura odemesi olay olarak bildirilmeli")

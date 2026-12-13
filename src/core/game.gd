@@ -12,6 +12,8 @@ extends RefCounted
 enum Phase { TURN_START, LAND, TURN_END, GAME_OVER }
 
 const MAX_ROUNDS := 400  # guvenlik siniri; 1 bolgede Aga kuraliyla pratikte ulasilmaz
+## Kendi olayi olmayan odemeler icin "payment" olayi yayilir (kira, saldiri bedeli ve cezanin kendi olayi var).
+const BANK_REASONS: Array[String] = ["fatura", "karakol", "dolmus", "dedikodu"]
 
 var data: RaconData
 var board: RaconBoard
@@ -235,7 +237,7 @@ func _land() -> void:
 			return
 		"kart":
 			var c := _draw_kultur(p)
-			_emit("card_drawn", {"player": p.id, "card": c})
+			_emit("card_drawn", {"player": p.id, "card": c, "hand_full": c == ""})
 		"dolmus":
 			_maybe_dolmus(p)
 			return
@@ -473,12 +475,13 @@ func _draw_dedikodu(p: PlayerState, done: Callable) -> void:
 				return
 		"bank_gain":
 			p.money += v
+			_emit("bank_gain", {"player": p.id, "amount": v})
 		"no_attack":
 			effects.append({"type": "no_attack", "owner": p.id})
 		"draw_kultur":
 			for _i in v:
 				var c := _draw_kultur(p)
-				_emit("card_drawn", {"player": p.id, "card": c})
+				_emit("card_drawn", {"player": p.id, "card": c, "hand_full": c == ""})
 		"discard_kultur":
 			for _i in v:
 				if not p.hand.is_empty():
@@ -519,7 +522,7 @@ func _draw_dedikodu(p: PlayerState, done: Callable) -> void:
 				var c: String = q.hand[dice.roll() % q.hand.size()]
 				q.hand.erase(c)
 				p.hand.append(c)
-				_emit("card_stolen", {"player": p.id, "from": q.id})
+				_emit("card_stolen", {"player": p.id, "from": q.id, "card": c})
 		"himaye_token":
 			if streets.himaye_count() < int(data.rules["himaye_tokens"]):
 				var cands := streets.streets_of(p.id).filter(func(s: int) -> bool: return not streets.has_himaye(s))
@@ -597,7 +600,10 @@ func _charge(p: PlayerState, amount: int, to: int, reason: String) -> void:
 		return
 	var r := bank.charge(players, p.id, amount, to)
 	for s: int in r["sold"]:
-		_emit("forced_sale", {"player": p.id, "street": s})
+		_emit("forced_sale", {"player": p.id, "street": s,
+			"amount": int(streets.price(s) * float(data.rules["sell_fraction"]))})
+	if reason in BANK_REASONS and int(r["paid"]) > 0:
+		_emit("payment", {"player": p.id, "to": to, "amount": int(r["paid"]), "reason": reason})
 	if r["bankrupt"]:
 		kultur_discard.append_array(r["discarded"])
 		effects = effects.filter(func(e: Dictionary) -> bool: return e["owner"] != p.id)

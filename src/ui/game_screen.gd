@@ -30,6 +30,9 @@ var _wait: float = 0.0
 var _shown_pending: Dictionary = {}
 var _hand_key: String = "-"
 var _last_attack_card: String = ""
+var _digest: Dictionary = {}     # insan oyuncu id -> Array[Dictionary] (son turundan beri onu etkileyenler)
+var _snap: Dictionary = {}       # insan oyuncu id -> {money, streets, cards} (son ozet anindaki durum)
+var _summary: Control            # acik ozet penceresi
 
 
 func _init(game_data: RaconData, setup: Dictionary) -> void:
@@ -102,6 +105,10 @@ func _ready() -> void:
 	bar.add_child(menu)
 	_update_speed_label()
 
+	for p in game.players:
+		if not p.is_bot:
+			_digest[p.id] = []
+			_snap[p.id] = _snapshot(p)
 	resized.connect(_relayout)
 	_relayout()
 	_refresh()
@@ -129,7 +136,13 @@ func _process(delta: float) -> void:
 	if game.is_over():
 		_show_game_over()
 		return
+	if _summary:
+		return
 	if not game.pending.is_empty():
+		var h := int(game.pending["player"])
+		if game.pending["kind"] == "roll" and _digest.has(h) and not (_digest[h] as Array).is_empty():
+			_show_summary(h)
+			return
 		if _shown_pending != game.pending:
 			_refresh()
 		return
@@ -179,6 +192,17 @@ func _apply_events(events: Array[Dictionary]) -> float:
 				_board.sync_positions()
 			"game_over":
 				_board.center_text = RaconEventText.describe(game, e)
+		for h: int in _digest:
+			var line := RaconEventText.personal(game, e, h)
+			if line.is_empty():
+				continue
+			(_digest[h] as Array).append(line)
+			# baskasinin yaptigi ve senden bir sey goturen olay: hemen goster
+			if line["kind"] == RaconEventText.LOSS and pid != h and type in ["attack_result", "card_stolen"]:
+				_board.toast(String(line["text"]), Color("ef233c"))
+				pause = maxf(pause, 0.6)
+			elif type in ["card_discarded", "forced_sale"] and pid == h:
+				_board.toast(String(line["text"]), Color("ef233c"))
 		var text := RaconEventText.describe(game, e)
 		if text == "":
 			continue
@@ -389,3 +413,93 @@ func _show_game_over() -> void:
 	again.pressed.connect(func() -> void: menu_requested.emit())
 	col.add_child(again)
 	again.grab_focus.call_deferred()
+
+
+# --------------------------------------------------------------------- tur ozeti
+
+func _snapshot(p: PlayerState) -> Dictionary:
+	return {"money": p.money, "streets": game.streets.streets_of(p.id).size(), "cards": p.hand.size()}
+
+
+func _signed(v: int, suffix: String = "") -> String:
+	if v == 0:
+		return "değişmedi"
+	return ("+%d%s" % [v, suffix]) if v > 0 else ("−%d%s" % [-v, suffix])
+
+
+## h oyuncusunun son turundan beri olanlari tek pencerede gosterir; Tamam'a basinca oyun devam eder.
+func _show_summary(h: int) -> void:
+	var p := game.players[h]
+	var before: Dictionary = _snap[h]
+	var now := _snapshot(p)
+	var lines: Array = _digest[h]
+	_summary = ColorRect.new()
+	(_summary as ColorRect).color = Color(0, 0, 0, 0.55)
+	_summary.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_summary)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 40)
+	_summary.add_child(margin)
+	var center := CenterContainer.new()
+	margin.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(minf(size.x - 80, 980), 0)
+	center.add_child(panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 16)
+	panel.add_child(col)
+
+	var head := HBoxContainer.new()
+	col.add_child(head)
+	var icon := RaconPawnIcon.new()
+	icon.character_id = p.character_id
+	icon.color = RaconBoardView.player_color(h)
+	icon.custom_minimum_size = Vector2(96, 96)
+	head.add_child(icon)
+	var title := Label.new()
+	title.text = "%s, son turundan beri olanlar" % RaconEventText.player_name(game, h)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_theme_font_size_override("font_size", 40)
+	title.add_theme_color_override("font_color", RaconBoardView.player_color(h).lerp(Color.WHITE, 0.3))
+	head.add_child(title)
+
+	var totals := Label.new()
+	totals.text = "Para: %s → %s (%s)\nSokak: %d (%s)   ·   Kart: %d (%s)" % [
+		RaconEventText.money(int(before["money"])), RaconEventText.money(now["money"]),
+		_signed(int(now["money"]) - int(before["money"]), " TL"),
+		now["streets"], _signed(int(now["streets"]) - int(before["streets"])),
+		now["cards"], _signed(int(now["cards"]) - int(before["cards"]))]
+	totals.add_theme_font_size_override("font_size", 32)
+	col.add_child(totals)
+
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0, minf(size.y * 0.5, 120 + lines.size() * 70))
+	col.add_child(scroll)
+	var text := RichTextLabel.new()
+	text.bbcode_enabled = true
+	text.fit_content = true
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.add_theme_font_size_override("normal_font_size", 30)
+	var colors := {RaconEventText.GAIN: "7bd88f", RaconEventText.LOSS: "ff7b7b", RaconEventText.INFO: "edf2f4"}
+	var marks := {RaconEventText.GAIN: "[+]", RaconEventText.LOSS: "[−]", RaconEventText.INFO: "[i]"}
+	for line: Dictionary in lines:
+		text.append_text("[color=#%s][b]%s[/b] %s[/color]\n" % [colors[line["kind"]], marks[line["kind"]], line["text"]])
+	scroll.add_child(text)
+
+	var ok := RaconTheme.big_button("Tamam")
+	ok.pressed.connect(_close_summary.bind(h))
+	col.add_child(ok)
+	ok.grab_focus.call_deferred()
+
+
+func _close_summary(h: int) -> void:
+	_digest[h] = []
+	_snap[h] = _snapshot(game.players[h])
+	if _summary:
+		_summary.queue_free()
+		_summary = null
+	_refresh()
