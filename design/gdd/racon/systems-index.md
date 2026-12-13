@@ -25,28 +25,28 @@ ve `design/balance/racon-balance-report.md` içindedir.
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | Veri yükleyici (inferred) | Core | MVP | Not Started | — | — |
-| 2 | Zar ve rastgelelik | Core | MVP | Not Started | — | — |
-| 3 | Tahta ve hareket | Core | MVP | Not Started | — | — |
-| 4 | Para ve banka | Economy | MVP | Not Started | — | 1 |
-| 5 | Sokak mülkiyeti ve tekinsizlik | Gameplay | MVP | Not Started | — | 1, 3, 4 |
-| 6 | Mahalle Ağası | Gameplay | MVP | Not Started | — | 5 |
-| 7 | Kare etkileri | Gameplay | MVP | Not Started | — | 3, 4, 5, 9, 11 |
-| 8 | Tur akışı / durum makinesi | Core | MVP | Not Started | — | 2, 3, 7, 10, 11, 15 |
-| 9 | Kültür Şoku destesi ve el limiti | Gameplay | MVP | Not Started | — | 1, 2 |
-| 10 | Kültür Şoku saldırısı | Gameplay | MVP | Not Started | — | 2, 4, 5, 6, 9, 12 |
-| 11 | Dedikodu kartları | Gameplay | MVP | Not Started | — | 1, 2, 3, 4, 5, 9 |
-| 12 | Karakter yetenekleri | Gameplay | MVP | Not Started | — | 1 |
-| 13 | Takas ve satış | Economy | Vertical Slice | Not Started | — | 4, 5, 6 |
-| 14 | Oyun kurulumu | Gameplay | MVP | Not Started | — | 1, 2, 9, 12 |
-| 15 | Kazanma ve oyun sonu | Gameplay | MVP | Not Started | — | 4, 6 |
+| 1 | Veri yükleyici (inferred) | Core | MVP | Kodlandı (GDD yok) | — | — |
+| 2 | Zar ve rastgelelik | Core | MVP | Kodlandı (GDD yok) | — | — |
+| 3 | Tahta ve hareket | Core | MVP | Kodlandı (GDD yok) | — | — |
+| 4 | Para ve banka | Economy | MVP | Kodlandı (GDD yok) | — | 1 |
+| 5 | Sokak mülkiyeti ve tekinsizlik | Gameplay | MVP | Kodlandı (GDD yok) | — | 1, 3, 4 |
+| 6 | Mahalle Ağası | Gameplay | MVP | Kodlandı (GDD yok) | — | 5 |
+| 7 | Kare etkileri | Gameplay | MVP | Kodlandı (GDD yok) | — | 3, 4, 5, 9, 11 |
+| 8 | Tur akışı / durum makinesi | Core | MVP | Kodlandı (GDD yok) | — | 2, 3, 7, 10, 11, 15 |
+| 9 | Kültür Şoku destesi ve el limiti | Gameplay | MVP | Kodlandı (GDD yok) | — | 1, 2 |
+| 10 | Kültür Şoku saldırısı | Gameplay | MVP | Kodlandı (GDD yok) | — | 2, 4, 5, 6, 9, 12 |
+| 11 | Dedikodu kartları | Gameplay | MVP | Kodlandı (GDD yok) | — | 1, 2, 3, 4, 5, 9 |
+| 12 | Karakter yetenekleri | Gameplay | MVP | Kodlandı (GDD yok) | — | 1 |
+| 13 | Takas ve satış | Economy | Vertical Slice | Ertelendi (1 Ağa kuralında takas oyunu bitiriyor) | — | 4, 5, 6 |
+| 14 | Oyun kurulumu | Gameplay | MVP | Kodlandı (GDD yok) | — | 1, 2, 9, 12 |
+| 15 | Kazanma ve oyun sonu | Gameplay | MVP | Kodlandı (GDD yok) | — | 4, 6 |
 | 16 | Kaydet / devam et (inferred) | Persistence | Vertical Slice | Not Started | — | 8 |
-| 17 | Yapay zekâ oyuncu (inferred) | Gameplay | MVP (basit), Vertical Slice (zorluk seviyeleri) | Not Started | — | 4, 5, 8, 10 |
-| 18 | Mobil arayüz çerçevesi (inferred) | UI | MVP | Not Started | — | 1 |
-| 19 | Tahta ve piyon görünümü (inferred) | UI | MVP | Not Started | — | 3, 5, 18 |
-| 20 | El, kart ve saldırı ekranı (inferred) | UI | MVP | Not Started | — | 9, 10, 18 |
-| 21 | HUD ve takas arayüzü (inferred) | UI | MVP (HUD), Vertical Slice (takas) | Not Started | — | 4, 8, 13, 18 |
-| 22 | Ana menü ve ayarlar (inferred) | UI | MVP (temel), Vertical Slice (erişilebilirlik) | Not Started | — | 16, 18 |
+| 17 | Yapay zekâ oyuncu (inferred) | Gameplay | MVP (basit), Vertical Slice (zorluk seviyeleri) | Kodlandı (GDD yok) | — | 4, 5, 8, 10 |
+| 18 | Mobil arayüz çerçevesi (inferred) | UI | MVP | Kodlandı (GDD yok) | — | 1 |
+| 19 | Tahta ve piyon görünümü (inferred) | UI | MVP | Kodlandı (GDD yok) | — | 3, 5, 18 |
+| 20 | El, kart ve saldırı ekranı (inferred) | UI | MVP | Kodlandı (GDD yok) | — | 9, 10, 18 |
+| 21 | HUD ve takas arayüzü (inferred) | UI | MVP (HUD), Vertical Slice (takas) | Kodlandı (GDD yok) | — | 4, 8, 13, 18 |
+| 22 | Ana menü ve ayarlar (inferred) | UI | MVP (temel), Vertical Slice (erişilebilirlik) | Kodlandı (GDD yok) | — | 16, 18 |
 | 23 | Ses ve müzik (inferred) | Audio | Alpha | Not Started | — | 8, 10 |
 | 24 | Yerelleştirme (inferred) | Meta | Alpha | Not Started | — | 1, 18 |
 | 25 | Öğretici (inferred) | Meta | Alpha | Not Started | — | 8, 18 |
@@ -202,6 +202,9 @@ ve `design/balance/racon-balance-report.md` içindedir.
 ---
 
 ## Next Steps
+
+> **2026-12-13:** MVP kuralları, bot ve temel mobil arayüz kodlandı (`src/core`, `src/ui`), GDD'ler
+> henüz yazılmadı. Çalıştırma: `docs/racon-calistirma.md`.
 
 - [ ] Bu sistem listesini onayla
 - [ ] MVP sistemlerini sırayla tasarla (`/design-system [sistem]`)

@@ -155,7 +155,7 @@ func _on_roll(_choice: String) -> void:
 	var ab := character_ability(p)
 	if ab["type"] == "move_adjust" and int(ab["value"]) > 0 and p.turns_taken % int(ab.get("every", 1)) == 0:
 		var v := int(ab["value"])
-		var opts: Array[Dictionary] = [_opt("0", "Oldugu gibi (%d)" % total)]
+		var opts: Array[Dictionary] = [_opt("0", "Olduğu gibi (%d kare)" % total)]
 		if not ab.get("forward_only", false) and total - v >= 1:
 			opts.append(_opt(str(-v), "%d kare (-%d)" % [total - v, v]))
 		opts.append(_opt(str(v), "%d kare (+%d)" % [total + v, v]))
@@ -247,7 +247,7 @@ func _go_karakol(p: PlayerState, done: Callable) -> void:
 	var fine := int(data.rules["baskin_fine"])
 	var opts: Array[Dictionary] = [_opt("wait", "1 tur bekle")]
 	if p.money >= fine:
-		opts.insert(0, _opt("pay", "%d ode" % fine))
+		opts.insert(0, _opt("pay", "%d TL öde" % fine))
 	_ask(p.id, "karakol", opts, {"fine": fine}, func(c: String) -> void:
 		if c == "pay":
 			_charge(p, fine, -1, "karakol")
@@ -264,7 +264,7 @@ func _maybe_dolmus(p: PlayerState) -> void:
 		_set_phase(Phase.TURN_END)
 		return
 	var other := board.next_of_type(p.position, "dolmus")
-	_ask(p.id, "dolmus", [_opt("go", "%d ode, diger durağa geç" % fee), _opt("stay", "Kal")],
+	_ask(p.id, "dolmus", [_opt("go", "%d TL öde, diğer durağa geç" % fee), _opt("stay", "Kal")],
 			{"to": other, "fee": fee}, func(c: String) -> void:
 		if c == "go":
 			_charge(p, fee, -1, "dolmus")
@@ -285,7 +285,7 @@ func _land_street(p: PlayerState, sq: int) -> void:
 			_emit("cannot_afford", {"player": p.id, "street": sq, "price": price})
 			_set_phase(Phase.TURN_END)
 			return
-		_ask(p.id, "buy", [_opt("buy", "%d ode, satin al" % price), _opt("pass", "Gec")],
+		_ask(p.id, "buy", [_opt("buy", "%d TL öde, satın al" % price), _opt("pass", "Geç")],
 				{"street": sq, "price": price}, func(c: String) -> void:
 			if c == "buy":
 				p.money -= price
@@ -301,10 +301,16 @@ func _land_street(p: PlayerState, sq: int) -> void:
 		return
 	var owner := players[owner_id]
 	var rent := streets.rent(sq)
-	var opts: Array[Dictionary] = [_opt("rent", "Kira ode (%d)" % rent)]
+	var opts: Array[Dictionary] = [_opt("rent", "Kira öde (%d TL)" % rent)]
 	if attack_allowed(p):
+		var tek := streets.tekinsizlik(sq)
 		for t: String in _hand_types(p):
-			opts.append(_opt("attack_" + t, "Saldir: %s kart (+%d)" % [_type_label(t), card_power(p, t, streets.tekinsizlik(sq))]))
+			var power := card_power(p, t, tek) + p.next_attack_mod
+			var cut := opponent_card_cut(owner)
+			if cut > 0:
+				power -= mini(cut, RaconCardRules.card_power(data.rules, t, tek))
+			var pw := RaconAttackResolver.attacker_win_probability(power, defense_base(owner, sq))
+			opts.append(_opt("attack_" + t, "Saldır: %s kart (+%d, kazanma ~%%%d)" % [_type_label(t), power, roundi(pw * 100)]))
 	_ask(p.id, "rent_or_attack", opts, {"street": sq, "owner": owner_id, "rent": rent}, func(c: String) -> void:
 		if c == "rent":
 			_charge(p, rent, owner_id, "rent")
@@ -372,13 +378,13 @@ func _start_attack(a: PlayerState, o: PlayerState, sq: int, ctype: String) -> vo
 	var b_cut := opponent_card_cut(a)
 	var opts: Array[Dictionary] = []
 	var p_none := RaconAttackResolver.attacker_win_probability(a_mod_eff, base)
-	opts.append(_opt("none", "Kart acma (kazanma %%%d)" % roundi((1.0 - p_none) * 100)))
+	opts.append(_opt("none", "Kart açma (kazanma %%%d)" % roundi((1.0 - p_none) * 100)))
 	for t: String in _hand_types(o):
 		var cp := card_power(o, t, tek)
 		if b_cut > 0:
 			cp -= mini(b_cut, cp)
 		var pt := RaconAttackResolver.attacker_win_probability(a_mod_eff, base + cp)
-		opts.append(_opt(t, "%s kart ac (+%d, kazanma %%%d)" % [_type_label(t), cp, roundi((1.0 - pt) * 100)]))
+		opts.append(_opt(t, "%s kart aç (+%d, kazanma %%%d)" % [_type_label(t), cp, roundi((1.0 - pt) * 100)]))
 	_ask(o.id, "defend", opts, {"attacker": a.id, "street": sq, "attack_power": a_mod_eff, "defense_base": base},
 			func(c: String) -> void: _resolve_attack(a, o, sq, a_mod_eff, a_cut, b_cut, c))
 
@@ -526,7 +532,7 @@ func _choose_street(p: PlayerState, kind: String, cands: Array, cb: Callable) ->
 	for s: int in cands:
 		opts.append(_opt(str(s), "%s (tekinsizlik %d)" % [board.square_name(s), streets.tekinsizlik(s)]))
 	if kind == "tek_up":
-		opts.append(_opt("-1", "Hicbiri"))
+		opts.append(_opt("-1", "Hiçbiri"))
 	_ask(p.id, "choose_street_" + kind, opts, {"streets": cands}, func(c: String) -> void: cb.call(int(c)))
 
 
@@ -566,7 +572,7 @@ func _take_card_of_type(p: PlayerState, ctype: String) -> String:
 
 
 func _type_label(t: String) -> String:
-	return "Gurultulu" if t == "loud" else "Kibar"
+	return "Gürültülü" if t == "loud" else "Kibar"
 
 
 func _charge(p: PlayerState, amount: int, to: int, reason: String) -> void:

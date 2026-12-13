@@ -26,3 +26,12 @@ godot --headless --path . -s res://addons/_shim/run_tests.gd
 Bittikten sonra `addons/_shim` klasörünü silin (commit'e girmemeli).
 
 Denge simülatörü (Python) testleri ayrıdır: `cd tools/balance-sim && python3 -m unittest test_racon_sim`.
+
+## Bot oyunları (motor ↔ Python simülatörü)
+
+```bash
+godot --headless --path . -s res://tests/sim/bot_games.gd -- <oyun_sayisi> <oyuncu_sayisi>
+```
+
+Medyan tur ve karakter kazanma oranlarını basar; `design/balance/racon-balance-report.md` tablosuyla
+karşılaştırın (3/4/5 oyuncu: 28/32/37 tur).
