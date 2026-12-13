@@ -34,7 +34,7 @@ Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kur
 ### 3.2 Tüm kahramanlar için ortak kurallar
 
 - Temel kombo, fırlatma ve yerden eşya alma tüm kahramanlarda vardır (Bölüm 1 öğreticisi bunları öğretir).
-- Özel hareket ve süper saldırı ayrı eylemlerdir. Özel hareket için kaynak/bekleme süresi ve süper saldırı doldurma kuralı **[TBD]**.
+- Özel hareket ve süper saldırı ayrı eylemlerdir. Özel hareket kahramana özel kısa bekleme süresiyle çalışır **[TBD süre]**. Süper saldırı **ekip ortak çubuğundan** harcanır, doldurma kuralı **[TBD]**. Bot da süper kullanabilir mi **[TBD]**.
 - Zayıf yan bir ceza değil, denge bedelidir. Her kahramanın zayıf yanı tasarımda görünür olmalıdır (ör. Bao'nun toparlanma süresi, Raya'nın saldırı sonrası açık kalma penceresi).
 
 ### 3.3 Karakter geçmişleri
@@ -56,7 +56,7 @@ Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kur
 
 - **Başlangıç seçimi:** Oyuncu, bölüme başlamadan önce dört kahramandan birini seçer.
 - **Anlık geçiş:** Oyuncu savaş sırasında istediği an, ekipteki başka bir kahramana geçip onu yönetebilir. Yönetilen kahraman oyuncunun kontrolüne girer, bırakılan kahraman bot olur. Geçiş girdisi (kahraman portresine dokunma, kaydırma vb.) **[TBD]**.
-- Geçiş sırasında kahramanın can, süper saldırı doluluğu, bekleme süreleri ve konumu korunur. Her kahramanın durumu ayrı tutulur.
+- Geçiş sırasında kahramanın can, özel hareket bekleme süresi ve konumu korunur. Her kahramanın durumu ayrı tutulur. **Süper saldırı çubuğu ekip için ortaktır**, geçişte etkilenmez (bkz. `touch-controls.md` 3.5).
 - Geçiş kuralları (bekleme süresi, saldırı sırasında geçiş serbest mi, geçişte kısa dokunulmazlık) **[TBD]**. Amaç: geçişi serbest tutmak ama "saldır, geç, saldır" ile zayıf yanları (Bao'nun toparlanması, Raya'nın saldırı sonrası açıklığı) bedelsiz atlatmayı engellemek.
 
 #### Çok oyunculu (çevrimiçi, gelecek)
@@ -105,7 +105,7 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 ## 6. Bağımlılıklar
 
 - **Düşmanlar** (`enemies.md`): her kahramanın en etkili olduğu düşman tipi vardır.
-- **Girdi sistemi:** tek oyuncu, dokunmatik (isteğe bağlı kontrolcü).
+- **Girdi sistemi** (`touch-controls.md`): tek oyuncu, dokunmatik (isteğe bağlı kontrolcü).
 - **Yapay zeka sistemi:** bot yoldaşlar (kahramana özel roller, oyuncuyla uyum, performans).
 - **Bölüm 1** (`level-01-fener-gecesi.md`): öğretici, dalgalar, boss.
 - **Animasyon / iskelet:** T-pose'dan iskelet kurulumu (Tripo üretimi, Blender).
@@ -133,7 +133,7 @@ Tüm değerler harici veri dosyasında tutulacaktır (kodda sabit değer yok).
 - [ ] Her zayıf yan oyunda gözlemlenebilir (Bao toparlanma süresi, Raya saldırı sonrası açık kalma penceresi, Suna ve Miko'nun düşük can/hasarı).
 - [ ] Bao-Miko ve Suna-Raya ikili hareketleri tetiklenir. Rüzgarlı atılış mesafesi tek atılışın 2 katıdır (test ile doğrulanır).
 - [ ] Oyuncu bölüm başında dört kahramandan birini seçer.
-- [ ] Oyuncu savaş sırasında istediği an katılmış başka bir kahramana geçer. Bırakılan kahraman bot olur. Her kahramanın canı ve süper saldırı durumu geçişte korunur.
+- [ ] Oyuncu savaş sırasında istediği an katılmış başka bir kahramana geçer. Bırakılan kahraman bot olur. Her kahramanın canı ve özel hareket bekleme süresi geçişte korunur. Ortak süper çubuk geçişten etkilenmez.
 - [ ] Henüz katılmamış kahramana geçilemez. Düşmüş kahramana geçilemez.
 - [ ] (Çevrimiçi eşli oyun eklenince) Aynı kahramanı seçen iki oyuncu farklı renk paletiyle ayırt edilir.
 - [ ] Oyuncu bir kahraman seçip yönetir. Diğer üç kahraman bot olarak aynı sahnede savaşır ve her biri rolüne uygun davranır (Bao yakın/tutma, Suna uzak/hava vb.).
