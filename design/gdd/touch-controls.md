@@ -44,7 +44,7 @@ Oyuncu iki başparmakla akıcı dövüşür: sola bakmadan yürür, sağda bilin
 - Sol yarıdaki (alt 2/3) ilk dokunuş joystick'in merkezini belirler. Parmak sürüklenince kahraman o yöne yürür/koşar.
 - 2.5D hareket: yatay = ileri/geri, dikey = derinlik (şerit içinde yukarı/aşağı).
 - Parmak bırakılınca joystick kaybolur.
-- Hızlı çift yönlü itme (dash/koşu) gerekiyorsa **[TBD]**; belgede yok, öneri yok.
+- **Dash:** Joystick'i aynı yatay yöne (sol ya da sağ) kısa sürede **iki kez itmek** dash yapar. Her itiş, joystick'in azami yarıçapının en az %80'ine ulaşmalı ve iki itiş arasında joystick nötr bölgeye (ölü bölgeye) dönmelidir. Dash yalnızca yatay (sol/sağ), derinlikte (yukarı/aşağı) yoktur. Dash mesafesi, bekleme süresi, dokunulmazlık ve bedeli **[TBD]** (`heroes.md` ile ortak).
 
 ### 3.3 Eylem tuşları (sağ başparmak)
 
@@ -65,6 +65,7 @@ Oyuncu iki başparmakla akıcı dövüşür: sola bakmadan yürür, sağda bilin
 ### 3.5 Süper çubuk (ortak)
 
 - **Tek ortak çubuk:** tüm ekip aynı süper çubuğunu doldurur ve kullanır. Aktif kahramanın süper saldırısı çubuğu harcar.
+- **Botlar süper saldırı kullanamaz.** Süper yalnızca oyuncunun yönettiği kahramanın eylemidir. **Onaylandı.**
 - Çubuk dolum kaynağı (oyuncu ve botların vurduğu hasar mı, yalnızca oyuncunun mu) **[TBD]**.
 - Geçiş çubuğu etkilemez: çubuk ekibin olduğu için geçişte kaybolmaz. Bu yüzden oyuncu süper saldırı için en uygun kahramana geçebilir.
 
@@ -86,6 +87,8 @@ joystick_etkin     = |dokunma_noktası - merkez| >= ölü_bölge
 hareket_hızı       = kahraman_hızı * clamp((|d| - ölü_bölge) / (azami_yarıçap - ölü_bölge), 0, 1)
 tuş_dokunma_alanı  = max(tuş_görünür_çapı * 1.15, 48)   // dp
 tuş_boyutu         = taban_boyut * kullanıcı_ölçeği       // 0.8 .. 1.4
+itiş_sayılır       = |d| >= 0.8 * azami_yarıçap             // dash için bir itiş
+dash_tetik         = iki_itiş AND aynı_yatay_yön AND nötre_dönüş_arada AND (t2 - t1) <= dash_pencere
 ```
 
 | Değişken | Aralık (öneri) | Etki |
@@ -97,6 +100,8 @@ tuş_boyutu         = taban_boyut * kullanıcı_ölçeği       // 0.8 .. 1.4
 | Özel / Süper çapı | 48-64 dp (varsayılan 56) | Kazara basmayı azaltır |
 | kullanıcı_ölçeği | 0.8-1.4 (varsayılan 1.0) | Erişilebilirlik |
 
+**Dash örneği:** dash_pencere = 250 ms. Sağa itiş t1 = 0 ms, nötre dönüş 100 ms, ikinci sağa itiş t2 = 220 ms: (220 - 0) = 220 ms <= 250, dash tetiklenir. Aynı itişler t2 = 400 ms'de yapılırsa 400 > 250, dash olmaz (normal yürüyüş). Sağ, sonra sol itiş: yön farklı, dash olmaz.
+
 **Örnek hesap:** ölü_bölge = 12, azami_yarıçap = 64, kullanıcı parmağı merkezden 38 dp uzakta, kahraman hızı = 4 (Raya).
 Oran = (38 - 12) / (64 - 12) = 0,5, hareket hızı = 4 × 0,5 = 2. Merkezden 8 dp uzakta oran 0 (ölü bölge), 70 dp uzakta oran 1 (tam hız).
 
@@ -107,7 +112,7 @@ Oran = (38 - 12) / (64 - 12) = 0,5, hareket hızı = 4 × 0,5 = 2. Merkezden 8 d
 - Aynı anda Saldır ve Yakala basılırsa: bağlama göre yakalama önceliklidir (yakın düşman varsa yakalar).
 - Süper çubuk dolu değilken Süper'e basılırsa: tuş pasif, kısa "dolmadı" geri bildirimi (titreşim/ses) verir ve süper başlamaz.
 - Özel hareket bekleme süresindeyken basılırsa: eylem başlamaz, geri sayım yanıp söner.
-- Geçiş portresine dokunulurken kahraman bir eylemin ortasındaysa (ör. havada atılış): eylem **bota** devredilir, geçiş hemen olur. **[TBD]**
+- Geçiş portresine dokunulurken kahraman bir eylemin ortasındaysa (ör. havada atılış): eylem **bota** devredilir (bot eylemi tamamlar), geçiş hemen olur. **Onaylandı.**
 - Geçiş girdisine çok hızlı arka arkaya dokunulursa: geçiş bekleme süresi (bkz. `heroes.md`) bunu sınırlar; bekleme sürerken portreler soluk.
 - Hızlı, kazara üst şeride (portrelere) basma: portre tuşları yalnızca dokunma bırakıldığında (tap-up) tetiklenir, kaydırmada tetiklenmez.
 - Telefon çok küçükse (kısa kenar < 360 dp): tuş boyutları otomatik küçülür ama 48 dp alt sınırının altına inmez.
@@ -133,6 +138,8 @@ Oran = (38 - 12) / (64 - 12) = 0,5, hareket hızı = 4 × 0,5 = 2. Merkezden 8 d
 | Kullanıcı tuş ölçeği | 0.8-1.4 | 1.0 | Erişilebilirlik |
 | Tuş saydamlığı | 40-100% | 80% | Ekran görünürlüğü |
 | Güvenli kenar boşluğu | 16-40 dp | 24 | Sistem jestleriyle çakışma |
+| Dash çift itiş penceresi | 150-350 ms | 250 | Kazara dash / dash'i yapabilme kolaylığı |
+| Dash itiş eşiği (yarıçapın %'si) | 60-95% | 80 | Yürürken kazara dash |
 | Geçiş bekleme süresi | [TBD] | [TBD] | `heroes.md` ile ortak |
 | Özel hareket bekleme süresi | [TBD] | [TBD] | `heroes.md` ile ortak |
 | Süper çubuk dolum hızı | [TBD] | [TBD] | `heroes.md` ile ortak |
@@ -143,6 +150,9 @@ Tüm değerler harici veri dosyasındadır, kodda sabit değildir.
 
 - [ ] Sol yarıya dokunmak joystick'i dokunma noktasında belirler. Parmağı bırakınca kaybolur.
 - [ ] Hareket hızı formüle uyar: ölü bölgede 0, azami yarıçapta tam hız, aradaki mesafede doğrusal (birim testi, örnek hesaptaki 0,5 oranı doğrulanır).
+- [ ] Joystick'i aynı yöne, 250 ms içinde nötre dönerek iki kez itmek dash yapar. Aynı süre dışında ya da zıt yönde itmek dash yapmaz. Yukarı/aşağı itiş dash yapmaz (birim testi, örneklerdeki 220 ms ve 400 ms durumları).
+- [ ] Normal yürürken (sürekli itiş, nötre dönmeden) kazara dash olmaz.
+- [ ] Botlar süper saldırı yapmaz (oyun testi/birim testi).
 - [ ] Joystick ile aynı anda Saldır ve Zıpla tuşları çalışır (en az 3 eş zamanlı dokunuş).
 - [ ] Tüm tuşların dokunma alanı en az 48 dp'dir (otomatik UI testi).
 - [ ] Tuşlar ekran kenarından en az güvenli boşluk kadar uzaktadır, 360-480 dp kısa kenar aralığında (küçük ve büyük telefonda) tüm tuşlar görünür ve üst üste binmez (ekran görüntüsü karşılaştırması).

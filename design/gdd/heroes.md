@@ -34,7 +34,8 @@ Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kur
 ### 3.2 Tüm kahramanlar için ortak kurallar
 
 - Temel kombo, fırlatma ve yerden eşya alma tüm kahramanlarda vardır (Bölüm 1 öğreticisi bunları öğretir).
-- Özel hareket ve süper saldırı ayrı eylemlerdir. Özel hareket kahramana özel kısa bekleme süresiyle çalışır **[TBD süre]**. Süper saldırı **ekip ortak çubuğundan** harcanır, doldurma kuralı **[TBD]**. Bot da süper kullanabilir mi **[TBD]**.
+- **Dash:** tüm kahramanlar sol/sağ yönde dash yapabilir (joystick'i aynı yöne iki kez itmek, bkz. `touch-controls.md` 3.2). Mesafe, bekleme süresi ve dokunulmazlık kahramana göre ayarlanabilir **[TBD]**. Dash, zayıf yanları (Bao'nun toparlanması vb.) atlatmak için bedelsiz olmamalıdır.
+- Özel hareket ve süper saldırı ayrı eylemlerdir. Özel hareket kahramana özel kısa bekleme süresiyle çalışır **[TBD süre]**. Süper saldırı **ekip ortak çubuğundan** harcanır, doldurma kuralı **[TBD]**. **Botlar süper saldırı kullanamaz** (yalnızca oyuncunun yönettiği kahraman kullanır).
 - Zayıf yan bir ceza değil, denge bedelidir. Her kahramanın zayıf yanı tasarımda görünür olmalıdır (ör. Bao'nun toparlanma süresi, Raya'nın saldırı sonrası açık kalma penceresi).
 
 ### 3.3 Karakter geçmişleri
@@ -92,9 +93,9 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 - Suna'nın Rüzgar Perdesi, fırlatılan bir **düşmanı** mı, **eşyayı** mı, yoksa her ikisini mi geri yollar? Kesinleştirilmeli.
 - Bao, Miko'yu fırlatırken Miko'nun Kanca Çekişi ya da süper saldırısı sürüyorsa ne olur?
 - Oyuncunun seçtiği kahramanın botu olur mu? (Hayır: tek oyunculuda her kahraman bir kez, oyuncunun yönettiği hariç üçü bot.)
-- Oyuncu bir kahramanı mid-combo, tutarken ya da süper saldırı sırasında bırakırsa ne olur? (Önerilen: eylem biter, kontrol bota geçer.) **[TBD]**
+- Oyuncu bir kahramanı mid-combo, tutarken ya da süper saldırı sırasında bırakırsa ne olur? Eylem biter, kontrol bota geçer. **Onaylandı.**
 - Düşmüş (canı bitmiş) bir kahramana geçilemez. Oyuncunun yönettiği kahraman düşerse hayatta kalan en yakın kahramana otomatik geçilir. Hepsi düşerse oyun biter.
-- Bot, oyuncunun az önce bıraktığı kahramanın ortasında kalan bir eylemi (ör. havada atılış) devralır mı?
+- Bot, oyuncunun az önce bıraktığı kahramanın ortasında kalan bir eylemi (ör. havada atılış) devralır: evet, eylemi tamamlar.
 - Bot düşerse (can biter) ne olur? Oyuncu onu canlandırabilir mi? **[TBD]**
 - Bot, oyuncunun hedeflediği düşmanı kapar ya da fırlatılan düşmana çarparsa dost ateşi var mı?
 - Bir oyuncu düşerse (can biter) ekip nasıl devam eder: canlanma kuralı **[TBD]**.

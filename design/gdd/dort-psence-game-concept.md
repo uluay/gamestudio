@@ -65,5 +65,5 @@ Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
 | 3 | ~~Diğer kahramanlar?~~ | **Kapandı:** oyuncu bir kahramanı yönetir, diğer üçü **bot (yapay zeka yoldaşı)** olarak ekipte yer alır. Bot davranışı ve oyuncunun kahraman seçimi için bkz. `heroes.md` 3.5. |
 | 4 | Motor: Godot 4.6 referans olarak repoda var ama henüz seçilmedi. | Açık, `/setup-engine` |
 | 5 | Para kazanma modeli (ücretli, reklam, uygulama içi satın alma)? | Açık |
-| 6 | Süper saldırı nasıl dolar? | **Kısmen kapandı:** ekip ortak çubuğu. Dolum kaynağı ve hızı açık. |
+| 6 | Süper saldırı nasıl dolar? | **Kısmen kapandı:** ekip ortak çubuğu, botlar süper kullanamaz. Dolum kaynağı ve hızı açık. |
 | 7 | Çevrimiçi eşli oyun hangi aşamada (ilk sürüm sonrası mı)? | Açık |
