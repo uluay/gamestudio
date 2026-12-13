@@ -18,7 +18,7 @@
 | ---- | ---- |
 | **Tür** | 2.5D yana kaydırmalı beat 'em up |
 | **Platform** | Android |
-| **Oyuncu sayısı** | 1-4, **tek cihazda yerel eşli oyun**. Çevrimiçi eşli oyun sonraki aşamada eklenecek. |
+| **Oyuncu sayısı** | **Tek cihaz, tek oyuncu.** İlk sürüm tek oyunculu, dokunmatik kontrollüdür. 2-4 kişilik eşli oyun yalnızca **çevrimiçi** olarak, sonraki aşamada eklenecek (her oyuncu kendi cihazında). Yerel (aynı cihazda) eşli oyun yok. |
 | **Ton** | Renkli, mizahlı dövüş filmi |
 | **Sanat tarzı** | Elle boyanmış görünümlü, sade şekilli stilize çizgi film. Karakterler Tripo ile üretilir, Blender'da iskeletlenir. |
 | **Bölüm süresi** | Bölüm 1 için hedef 10-12 dakika |
@@ -50,7 +50,7 @@ Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
 
 ## Teknik Kısıtlar (konseptten doğan)
 
-- **Tek cihaz, 1-4 oyuncu.** Telefon ekranında 4 kişinin dokunmatik kontrolü pratik değildir. Büyük olasılıkla 1 oyuncu dokunmatik, 2-4 oyuncu Bluetooth/USB kontrolcü olacak. Karar bekliyor (aşağıya bak).
+- **Tek cihaz, tek oyuncu.** Girdi birincil olarak dokunmatiktir (sanal joystick + tuşlar). Bluetooth kontrolcü desteği isteğe bağlı, **[TBD]**. Aynı cihazda birden fazla oyuncu desteklenmez.
 - **Çevrimiçi eşli oyun sonra gelecek.** Bu yüzden başından itibaren: girdi (input) ile simülasyon ayrılmalı, oyun durumu oyuncu başına girdi akışından sürülmeli, oyuncu sayısı ve oyuncu kimliği sabit kodlanmamalı. Ağ kodu şimdi yazılmaz, ama mimari buna engel olmamalı.
 - **Android performansı.** Hedef kare hızı, bellek tavanı ve en düşük cihaz sınıfı belirlenmeli (4 kahraman + düşman sürüleri + 2.5D).
 
@@ -58,7 +58,7 @@ Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
 
 | # | Soru | Durum |
 | ---- | ---- | ---- |
-| 1 | Tek cihazda 2-4 oyuncu hangi girdiyle oynar? Kontrolcü zorunlu mu, tablet/TV'ye yansıtma düşünülüyor mu? | Açık |
+| 1 | ~~Tek cihazda 2-4 oyuncu girdisi~~ | **Kapandı:** tek cihaz = tek oyuncu. Eşli oyun yalnızca çevrimiçi. |
 | 2 | Tek oyuncuda dokunmatik şema (joystick + tuşlar) ve özel hareket / süper saldırı tuşları nasıl yerleşir? | Açık |
 | 3 | Tek oyuncuda diğer kahramanlar var mı (yapay zeka yoldaşı), yoksa tek kahraman mı? | Açık |
 | 4 | Motor: Godot 4.6 referans olarak repoda var ama henüz seçilmedi. | Açık, `/setup-engine` |

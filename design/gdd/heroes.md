@@ -6,7 +6,7 @@
 
 ## 1. Genel Bakış
 
-Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. Oyun 1-4 kişiyle, tek cihazda yerel eşli oynanır. Çevrimiçi eşli oyun sonra eklenecektir.
+Oyunda dört oynanabilir kahraman vardır. Her biri tek bir fikir etrafında kurulmuştur: **Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.** Her kahramanın bir silahı, bir özel hareketi, bir süper saldırısı ve bilinçli bir zayıf yanı vardır. Kahramanlar ikili hareketlerle birbirini tamamlar. İlk sürümde oyun tek oyunculudur (tek cihaz, tek oyuncu). Eşli oyun (2-4 kişi) yalnızca çevrimiçi olarak sonra eklenecektir.
 
 ## 2. Oyuncu Fantezisi
 
@@ -80,7 +80,7 @@ saldırı_menzili = menzil_taban * menzil_çarpanı(Menzil)
 ## 6. Bağımlılıklar
 
 - **Düşmanlar** (`enemies.md`): her kahramanın en etkili olduğu düşman tipi vardır.
-- **Girdi sistemi:** tek cihazda 1-4 oyuncu, dokunmatik ve kontrolcü.
+- **Girdi sistemi:** tek oyuncu, dokunmatik (isteğe bağlı kontrolcü).
 - **Bölüm 1** (`level-01-fener-gecesi.md`): öğretici, dalgalar, boss.
 - **Animasyon / iskelet:** T-pose'dan iskelet kurulumu (Tripo üretimi, Blender).
 - **Çevrimiçi eşli oyun (gelecek):** kahraman durumu oyuncu girdisinden türetilebilir olmalı.
@@ -104,5 +104,5 @@ Tüm değerler harici veri dosyasında tutulacaktır (kodda sabit değer yok).
 - [ ] Güç/Hız/Dayanıklılık/Menzil sıralaması oyunda ölçülebilir olarak tablodaki sıralamayla uyuşur (ör. Bao en yavaş, Miko en hızlı; Suna en uzun menzilli).
 - [ ] Her zayıf yan oyunda gözlemlenebilir (Bao toparlanma süresi, Raya saldırı sonrası açık kalma penceresi, Suna ve Miko'nun düşük can/hasarı).
 - [ ] Bao-Miko ve Suna-Raya ikili hareketleri tetiklenir. Rüzgarlı atılış mesafesi tek atılışın 2 katıdır (test ile doğrulanır).
-- [ ] 1-4 oyuncu aynı cihazda aynı anda oynayabilir.
+- [ ] Tek oyuncu, dokunmatik kontrolle tüm kahraman eylemlerini (kombo, fırlatma, özel hareket, süper saldırı) kullanabilir.
 - [ ] Oyuncu girdisi simülasyondan ayrıdır (çevrimiçi desteğe engel olmaz).

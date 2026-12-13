@@ -40,12 +40,12 @@ Belgede sayısal değer yoktur. İskelet:
 
 ```
 düşman_can        = can_taban(tip) * oyuncu_sayısı_çarpanı(n)
-düşman_sayısı     = dalga_taban(dalga) * ölçek(n)        // n = 1..4 oyuncu
+düşman_sayısı     = dalga_taban(dalga) * ölçek(n)        // n = 1 şimdilik; çevrimiçi eşli oyunda 1..4
 çarpma_hasarı     = hız_hücum * çarpma_katsayısı(tip)    // duvar/sütun çarpması
 sersemleme_süresi = taban_sersemleme(tip)
 ```
 
-- Oyuncu sayısı ölçeklenmesi **[TBD]**. 1 ve 4 oyuncu aynı bölümü oynayabilmelidir.
+- Oyuncu sayısı ölçeklenmesi **[TBD]**. İlk sürümde n = 1. Çevrimiçi eşli oyun gelince 1-4 oyuncu aynı bölümü oynayabilmelidir.
 
 ## 5. Uç Durumlar
 
@@ -83,4 +83,4 @@ Tümü harici veri dosyasında tutulacaktır.
 - [ ] Gergedan önden hasar almaz. Duvara çarpıp sersemleyince hasar alır.
 - [ ] Yalnızca temel kombo tuşuna basarak Bölüm 1'in ilerlemesi zordur veya imkansızdır (tasarım hedefi, oyun testiyle doğrulanır).
 - [ ] Her kahraman her düşman tipini yenebilir.
-- [ ] 1 ve 4 oyuncuda zorluk makul kalır (oyun testi).
+- [ ] Tek oyuncuda zorluk makul kalır (oyun testi). Çevrimiçi eşli oyun eklenince 1-4 oyuncuda yeniden test edilir.

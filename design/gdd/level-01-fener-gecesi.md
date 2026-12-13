@@ -62,11 +62,11 @@ Bölge başına dalga sayısı, düşman sayıları ve süre dağılımı **[TBD
 
 - Çan Meydanı: halat korumada halatlar kopar/iner ve oyuncu başarısız olursa ne olur? (Hemen yenilgi mi, boss zorlaşır mı?) **[TBD]**
 - Kayaburun sütunlara çarpmadan hücum eder ve oyuncular onu sütunlara yönlendiremezse (ör. oyuncu sayısı 1)?
-- Aşama 3: sütunlar yıkıkken çan konumu tek, 4 oyuncu aynı anda çanın önüne geçerse?
-- Bölüm ortasında bir oyuncu bırakırsa ya da kontrolcü kopar (tek cihaz, bağlantı kopması).
+- Aşama 3: sütunlar yıkıkken çan konumu tek. Çevrimiçi eşli oyunda birden fazla oyuncu aynı anda çanın önüne geçerse? (Sonraki aşama.)
+- Oyuncu uygulamayı arka plana alır ya da arama gelirse: oyun otomatik duraklar, devam edince kaldığı yerden sürer.
 - Oyuncu seçiminde Raya/Suna'yı seçmeyen takımlar için hikaye katılımı (karakter tanıtım sahneleri).
 - Yeni kahramanların ortada "katılması" öğretici akışı, 4 kişiyle başlayan oyunda atlanır mı? **[TBD]**
-- Bölüm süresi tek oyuncuda ve 4 oyuncuda aynı kalmalı mı?
+- Çevrimiçi eşli oyun gelince bölüm süresi 1 ve 4 oyuncuda aynı kalmalı mı? (Sonraki aşama.)
 
 ## 6. Bağımlılıklar
 
