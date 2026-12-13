@@ -134,3 +134,41 @@ func test_event_text_card_info_polite_card_has_no_cano_bonus() -> void:
 	var joined := "\n".join(info["lines"] as Array)
 	assert_false(joined.contains("yeteneği"))
 	assert_true(String((info["lines"] as Array)[0]).ends_with("+1"))
+
+
+func test_event_text_square_info_baskin_sends_to_karakol_with_fine() -> void:
+	# Arrange
+	var i := game.board.first_of_type("baskin")
+	# Act
+	var info := RaconEventText.square_info(game, i)
+	# Assert
+	var joined := "\n".join(info["lines"] as Array)
+	assert_true(joined.contains("Karakol"))
+	assert_true(joined.contains(RaconEventText.money(int(game.data.rules["baskin_fine"]))))
+
+
+func test_event_text_square_info_fatura_names_amount_from_rules() -> void:
+	# Arrange
+	var i := game.board.first_of_type("fatura")
+	# Act
+	var info := RaconEventText.square_info(game, i)
+	# Assert
+	assert_true(String((info["lines"] as Array)[0]).contains(RaconEventText.money(int(game.data.rules["fatura"]))))
+
+
+func test_event_text_square_info_every_square_has_explanation() -> void:
+	# Arrange / Act / Assert: tahtadaki her kare en az bir aciklama satiri verir
+	for i in game.board.square_count:
+		var info := RaconEventText.square_info(game, i)
+		assert_false((info["lines"] as Array).is_empty(), "kare %d" % i)
+
+
+func test_event_text_square_info_street_shows_owner_and_rent() -> void:
+	# Arrange
+	game.streets.set_owner(6, 1)
+	# Act
+	var info := RaconEventText.square_info(game, 6)
+	# Assert
+	var joined := "\n".join(info["lines"] as Array)
+	assert_true(joined.contains("Sahibi: Nermin"))
+	assert_true(joined.contains(RaconEventText.money(game.streets.rent(6))))

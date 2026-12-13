@@ -56,6 +56,7 @@ func _ready() -> void:
 	_board = RaconBoardView.new()
 	_board.setup(game)
 	_board.square_tapped.connect(_on_square_tapped)
+	_board.center_text = "İpucu: karelere ve kartlarına dokun, ne işe yaradıklarını gör."
 	_board_box.add_child(_board)
 
 	var side := VBoxContainer.new()
@@ -373,16 +374,7 @@ func _region_name(s: int) -> String:
 
 
 func _on_square_tapped(i: int) -> void:
-	var t := game.board.square_type(i)
-	if t != "street":
-		_board.center_text = game.board.square_name(i)
-	else:
-		var owner_id := game.streets.owner_of(i)
-		var owner := "sahipsiz" if owner_id == RaconStreets.NO_OWNER else RaconEventText.player_name(game, owner_id)
-		_board.center_text = "%s · %s\nTekinsizlik %d · fiyat %s · kira %s · %s" % [
-			game.board.square_name(i), _region_name(i), game.streets.tekinsizlik(i),
-			RaconEventText.money(game.streets.price(i)), RaconEventText.money(game.streets.rent(i)), owner]
-	_board.queue_redraw()
+	_show_square_info(i)
 
 
 func _cycle_speed() -> void:
@@ -520,13 +512,29 @@ func _show_summary(h: int) -> void:
 
 ## Elindeki karta dokununca: adi, turu, aciklamasi ve hangi sokakta kac guc verdigi.
 func _show_card_info(pid: int, cid: String) -> void:
-	_close_card_info()
 	var street := -1
 	if not game.pending.is_empty() and int(game.pending["player"]) == pid \
 			and (game.pending["context"] as Dictionary).has("street"):
 		street = int(game.pending["context"]["street"])
 	var info := RaconEventText.card_info(game, game.players[pid], cid, street)
-	var loud := game.card_type(cid) == "loud"
+	var col := Color("e85d75") if game.card_type(cid) == "loud" else Color("4ea8de")
+	_open_info_popup("«%s»" % String(info["name"]), "Kültür Şoku · %s" % String(info["type_name"]), col,
+		String(info["text"]), info["lines"])
+
+
+## Tahtadaki bir kareye dokununca: ne ise yaradigi (sokaksa fiyat, kira, sahip, savunma).
+func _show_square_info(i: int) -> void:
+	var info := RaconEventText.square_info(game, i)
+	var col := RaconTheme.MUTED
+	if game.board.square_type(i) == "street":
+		var o := game.streets.owner_of(i)
+		col = RaconTheme.TEXT if o == RaconStreets.NO_OWNER else RaconBoardView.player_color(o)
+	_open_info_popup(String(info["name"]), String(info["kind"]), col, "", info["lines"])
+
+
+## Ortak bilgi penceresi; acikken oyun bekler, disina ya da "Kapat"a dokununca kapanir.
+func _open_info_popup(title: String, subtitle: String, accent: Color, flavour: String, lines: Array) -> void:
+	_close_card_info()
 	_card_popup = ColorRect.new()
 	(_card_popup as ColorRect).color = Color(0, 0, 0, 0.55)
 	_card_popup.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -543,7 +551,7 @@ func _show_card_info(pid: int, cid: String) -> void:
 	panel.custom_minimum_size = Vector2(minf(size.x - 80, 760), 0)
 	var box := StyleBoxFlat.new()
 	box.bg_color = RaconTheme.PANEL
-	box.border_color = Color("e85d75") if loud else Color("4ea8de")
+	box.border_color = accent
 	box.set_border_width_all(4)
 	box.set_corner_radius_all(18)
 	box.set_content_margin_all(28)
@@ -553,23 +561,24 @@ func _show_card_info(pid: int, cid: String) -> void:
 	col.add_theme_constant_override("separation", 14)
 	panel.add_child(col)
 	var name_l := Label.new()
-	name_l.text = "«%s»" % String(info["name"])
+	name_l.text = title
 	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_l.add_theme_font_size_override("font_size", 44)
 	col.add_child(name_l)
 	var type_l := Label.new()
-	type_l.text = "Kültür Şoku · %s" % String(info["type_name"])
+	type_l.text = subtitle
 	type_l.add_theme_font_size_override("font_size", 28)
-	type_l.add_theme_color_override("font_color", box.border_color)
+	type_l.add_theme_color_override("font_color", accent)
 	col.add_child(type_l)
-	var flav := Label.new()
-	flav.text = String(info["text"])
-	flav.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	flav.add_theme_font_size_override("font_size", 30)
-	flav.add_theme_color_override("font_color", RaconTheme.MUTED)
-	col.add_child(flav)
+	if flavour != "":
+		var flav := Label.new()
+		flav.text = flavour
+		flav.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		flav.add_theme_font_size_override("font_size", 30)
+		flav.add_theme_color_override("font_color", RaconTheme.MUTED)
+		col.add_child(flav)
 	col.add_child(HSeparator.new())
-	for line: String in info["lines"]:
+	for line: String in lines:
 		var l := Label.new()
 		l.text = line
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

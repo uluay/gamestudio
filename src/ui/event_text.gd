@@ -159,6 +159,54 @@ static func card_info(game: RaconGame, p: PlayerState, cid: String, street: int 
 		"text": flavour, "lines": lines}
 
 
+## Tahtadaki bir karenin bilgi penceresi icerigi: ne ise yaradigi, sokaksa fiyat/kira/savunma/sahip.
+## Degerler kurallardan (rules.json, board.json) okunur. Donen: {"name", "kind", "lines": Array[String]}.
+## Ornek: square_info(game, 5) -> {"name": "Fatura", "kind": "Özel kare", "lines": ["Durursan bankaya 100 TL ödersin.", ...]}
+static func square_info(game: RaconGame, i: int) -> Dictionary:
+	var r := game.data.rules
+	var lines: Array[String] = []
+	var kind := "Özel kare"
+	match game.board.square_type(i):
+		"start":
+			lines.append("Başlangıç karesi. Üstünden geçince ya da üstüne gelince bankadan %s ve %d Kültür Şoku kartı alırsın." % [
+				money(int(r["otogar_bonus_money"])), int(r["otogar_bonus_cards"])])
+			lines.append("Elin doluysa (%d kart) kart verilmez, para yine gelir." % int(r["hand_cap"]))
+		"fatura":
+			lines.append("Durursan bankaya %s fatura ödersin." % money(int(r["fatura"])))
+			lines.append("Paran yetmezse sokak satman gerekir; o da yetmezse iflas edersin.")
+		"baskin":
+			lines.append("Polis baskını! Durursan doğrudan Karakol'a gönderilirsin (Otogar'dan geçmezsin, para ve kart almazsın).")
+			lines.append("Karakol'da seçim: %s ceza öde ve oynamaya devam et, ya da ödemeden 1 tur bekle." % money(int(r["baskin_fine"])))
+		"karakol":
+			lines.append("Zarla buraya gelirsen sadece ziyarettesin, bir şey olmaz.")
+			lines.append("Baskın karesinden ya da bir Dedikodu kartıyla gönderilirsen: %s ceza öde ya da 1 tur bekle." % money(int(r["baskin_fine"])))
+		"dedikodu":
+			lines.append("Durursan 1 Dedikodu kartı çekilir ve hemen uygulanır (para, kart, hareket, tekinsizlik gibi).")
+			lines.append("Destede %d Dedikodu kartı var; iyisi de kötüsü de çıkabilir. Elde tutulmaz." % (game.data.cards["dedikodu"] as Array).size())
+		"kart":
+			lines.append("Durursan 1 Kültür Şoku kartı çekersin (elin doluysa, %d kart, çekemezsin)." % int(r["hand_cap"]))
+			lines.append("Bu kartlarla saldırır ya da savunursun.")
+		"dolmus":
+			lines.append("Durursan %s ödeyip diğer Dolmuş Durağı'na geçebilirsin; istemezsen kalırsın." % money(int(r["dolmus_fee"])))
+			lines.append("Geçtiğin durakta bir şey olmaz, sıra biter.")
+		"cay":
+			lines.append("Dinlenme yeri: durursan bir şey olmaz.")
+		"street":
+			kind = "Sokak · %s" % String((game.data.board["regions"] as Dictionary)[game.board.region_of(i)]["name"])
+			var o := game.streets.owner_of(i)
+			lines.append("Sahibi: %s" % ("yok (satılık)" if o == RaconStreets.NO_OWNER else player_name(game, o)))
+			lines.append("Tekinsizlik %d · fiyat %s · kira %s" % [game.streets.tekinsizlik(i), money(game.streets.price(i)),
+				money(game.streets.rent(i))])
+			lines.append("Savunma bonusu: +%d%s" % [game.streets.defense_bonus(i),
+				" (himaye jetonu var)" if game.streets.has_himaye(i) else ""])
+			var reg := game.board.region_of(i)
+			var info: Dictionary = (game.data.board["regions"] as Dictionary)[reg]
+			lines.append("Bölgenin %d sokağı tek kişinin olursa Ağa olur: kira %s, savunma +%d. Bir bölgede Ağa olan oyunu kazanır." % [
+				game.board.streets_in_region(reg).size(), money(int(info["agha_rent"])), int(r["agha_defense_bonus"])])
+			lines.append("Başkasının sokağına gelirsen: kira öde ya da kart açıp saldır. Kazanırsan fiyatın yarısını öder, sokağı alırsın; kaybedersen kiranın %d katı ceza." % int(r["attack_loss_rent_multiplier"]))
+	return {"name": game.board.square_name(i), "kind": kind, "lines": lines}
+
+
 const REASON_NAMES := {"fatura": "Fatura", "karakol": "Karakol cezası", "dolmus": "Dolmuş", "dedikodu": "Dedikodu"}
 const GAIN := "gain"
 const LOSS := "loss"
