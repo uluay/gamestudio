@@ -157,3 +157,32 @@ python3 racon_sim.py --suite --games 2000
 - Strateji turnuvası: hiç saldırmayan %3,7 (eskiden %0,1), her fırsatta saldıran %22,9, hemen alan %24,4, temkinli alan %23,9. Saldırı hâlâ en iyi seçenek ama artık oyun dışı bırakacak kadar şart değil.
 - **Karakterler (5 oyuncu, adil %20):** Cano 19,6 · Berkcan 9,2 · **Nermin 46,0** · Rıza 17,6 · Şükriye 7,7. Kısa oyunda hareket kontrolü baskın hale geldi; Rıza dengeye yaklaştı. Sıradaki iş: Nermin'i zayıflatmak, Berkcan ve Şükriye'yi güçlendirmek.
 - Ham çıktılar: `raw/new-rule-*.txt`.
+
+## Karakter dengelemesi (1 bölgede Ağa kuralı ile)
+
+16 yapılandırma 3, 4 ve 5 oyuncuda tarandı (Nermin kullanım sıklığı × Şükriye × Cano × Berkcan, 1.500 oyun/oyuncu sayısı). Seçilen yapılandırma `assets/data/racon/characters.json` içinde:
+
+| Karakter | Eski yetenek | Yeni yetenek |
+|---|---|---|
+| Adanalı Cano | Gürültülü karta +2 | Gürültülü karta **+3** |
+| Plaza Çocuğu Berkcan | Kibar karta +2 | Kibar karta **+3** |
+| Dolmuşçu Nermin | Hareket zarını ±1 (her tur) | Hareket zarını ±1, **her 3. turda** |
+| Emekli Kabadayı Rıza | Savunmada +1 | Savunmada +1 (değişmedi) |
+| Muhtar Şükriye Teyze | Bir Dedikodu kartını iptal et | **Saldırıda/savunmada rakibin açtığı kartın gücünü 2 düşür** |
+
+Doğrulama (6.000 oyun, bağımsız tohum, kazanma % = karakterin bulunduğu oyunlara göre):
+
+| Oyuncu | Adil | Cano | Berkcan | Nermin | Rıza | Şükriye | Medyan tur |
+|---|---|---|---|---|---|---|---|
+| 3 | 33,3 | 32,2 | 35,9 | 33,3 | 26,0 | 39,2 | 31 |
+| 4 | 25,0 | 26,7 | 25,3 | 22,6 | 21,0 | 29,4 | 36 |
+| 5 | 20,0 | 23,9 | 18,0 | 16,4 | 18,0 | 23,7 | 41 |
+
+Önceki durum (5 oyuncu): Nermin %46, Berkcan %9, Şükriye %8. Şimdi tüm karakterler adil payın yaklaşık ±%20'si içinde.
+
+**Notlar ve sınırlar**
+- Şükriye'nin yeni yeteneği doküman kuralını **değiştirir**; oyun tasarımı onayı gerekir. Eski "Dedikodu iptali" yeteneği savaşla ilgisi olmadığı için pratikte işe yaramıyordu (%4).
+- Cano ve Berkcan'ın +3'ü, kart gücünü 3 → 6 ve 1 → 4 yapar; kart güç tablosu değişmedi, yalnızca yetenek bonusu arttı.
+- Rıza biraz geride (3 ve 4 oyuncuda ~%21–26). Tam sayı sınırı nedeniyle +1'den küçük ayar yok; istenirse savunma bonusu 3'lü bölgelerde +2 yapılabilir (denenmedi).
+- Bot kalitesi sonuçları etkiler; gerçek oyuncu testinde yeniden bakılmalı. Özellikle Şükriye'nin yeteneği (kart açıkken değer kazanıyor) ve Nermin'in yeteneğinin gerçek oyuncu sezgisiyle farkı bilinmiyor.
+- Ham çıktı: `raw/balanced-chars.txt`.

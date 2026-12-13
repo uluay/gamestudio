@@ -95,6 +95,7 @@ class Player:
         self.out = False
         self.ab_used = set()
         self.next_attack_mod = 0
+        self.turns = 0
 
 
 class Game:
@@ -358,6 +359,7 @@ class Game:
             "winner_seat": g.winner.id if g.winner else None,
             "winner_char": g.winner.char if g.winner else None,
             "winner_policy": g.winner.policy if g.winner else None,
+            "chars": [p.char for p in self.players],
             "n": len(self.players), "stats": dict(self.stats), "snap": self.snap,
             "first_agha_round": self.first_agha_round,
             "first_agha_minutes": self.first_agha_minutes,
@@ -377,8 +379,10 @@ class Game:
         self.seconds += ts["base_turn"]
         mv = self.rng.randint(1, 6) + self.rng.randint(1, 6)
         ab = self.C[p.char]["ability"]
-        if ab["type"] == "move_adjust":
-            best = max((mv + d for d in (-ab["value"], 0, ab["value"]) if mv + d >= 1),
+        p.turns += 1
+        if ab["type"] == "move_adjust" and ab["value"] > 0 and p.turns % ab.get("every", 1) == 0:
+            opts = (0, ab["value"]) if ab.get("forward_only") else (-ab["value"], 0, ab["value"])
+            best = max((mv + d for d in opts if mv + d >= 1),
                        key=lambda m: self.square_score(p, (p.pos + m) % self.n_sq))
             if best != mv:
                 self.stats["nermin_adjust"] += 1
