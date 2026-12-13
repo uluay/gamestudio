@@ -1,0 +1,67 @@
+# Oyun Konsepti: Dört Pençe
+
+*Oluşturulma: 2026-12-13*
+*Durum: Taslak*
+*Kaynak: "Dört Pençe: karakter planı ve 1. bölüm" belgesi (@mert)*
+
+> Not: `design/gdd/game-concept.md` başka bir oyunun (Live Wire) konseptidir ve bu belgeyle ilgisi yoktur.
+
+---
+
+## Tek Cümlelik Tanıtım
+
+> Dört yabancı, vadinin yağmurunu çağıran Gök Çanı'nı Boynuz Birliği'nden geri almak için güçlerini birleştirir.
+
+## Temel Kimlik
+
+| Alan | Detay |
+| ---- | ---- |
+| **Tür** | 2.5D yana kaydırmalı beat 'em up |
+| **Platform** | Android |
+| **Oyuncu sayısı** | 1-4, **tek cihazda yerel eşli oyun**. Çevrimiçi eşli oyun sonraki aşamada eklenecek. |
+| **Ton** | Renkli, mizahlı dövüş filmi |
+| **Sanat tarzı** | Elle boyanmış görünümlü, sade şekilli stilize çizgi film. Karakterler Tripo ile üretilir, Blender'da iskeletlenir. |
+| **Bölüm süresi** | Bölüm 1 için hedef 10-12 dakika |
+| **Kapsam (ilk dilim)** | Bölüm 1 "Fener Gecesi": 4 bölge + boss, 4 kahraman, 4 düşman tipi |
+
+## Dünya ve Çatışma
+
+- Vadi üç aydır yağmur görmemiştir. Yağmuru Gök Çanı çağırır.
+- **Boynuz Birliği**'ni gergedan savaş lordu **Demirboynuz** yönetir. Nehrin yukarısına dev bir baraj kurmaktadır ve suyu vadiye parayla satacaktır. Çan çalınırsa yağmur yağar ve barajın değeri kalmaz. Bu yüzden çanı susturmak ister.
+- Birlik hiyerarşisi: **Öküzler** işçi ordusu, **Zürafalar** gözcüler, **Ayılar** paralı askerler, **Gergedanlar** komutanlar.
+
+## Oyun Sütunları
+
+1. **Her kahramanın farklı bir oyun tarzı var.** Bao tutar, Raya saldırır, Suna havadan kontrol eder, Miko şaşırtır.
+2. **Her düşman farklı bir cevap ister.** Tek tuşa basarak ilerlemek işe yaramaz.
+3. **Birlikte oynamak ödüllendirilir.** İkili hareketler kahramanları birbirine bağlar.
+4. **Renkli ve komik.** Zorluk ve ton dövüş filmi tadındadır, ağır değildir.
+
+## Kahraman Özeti
+
+| Kahraman | Hayvan | Oyun tarzı | Ana renk |
+| ---- | ---- | ---- | ---- |
+| Bao | Panda | Tutar | Yeşil |
+| Raya | Kaplan | Saldırır | Kırmızı |
+| Suna | Turna | Havadan kontrol eder | Beyaz ve mavi |
+| Miko | Maymun | Şaşırtır | Turuncu |
+
+Ayrıntılar: `heroes.md`, `enemies.md`, `level-01-fener-gecesi.md`.
+
+## Teknik Kısıtlar (konseptten doğan)
+
+- **Tek cihaz, 1-4 oyuncu.** Telefon ekranında 4 kişinin dokunmatik kontrolü pratik değildir. Büyük olasılıkla 1 oyuncu dokunmatik, 2-4 oyuncu Bluetooth/USB kontrolcü olacak. Karar bekliyor (aşağıya bak).
+- **Çevrimiçi eşli oyun sonra gelecek.** Bu yüzden başından itibaren: girdi (input) ile simülasyon ayrılmalı, oyun durumu oyuncu başına girdi akışından sürülmeli, oyuncu sayısı ve oyuncu kimliği sabit kodlanmamalı. Ağ kodu şimdi yazılmaz, ama mimari buna engel olmamalı.
+- **Android performansı.** Hedef kare hızı, bellek tavanı ve en düşük cihaz sınıfı belirlenmeli (4 kahraman + düşman sürüleri + 2.5D).
+
+## Açık Sorular
+
+| # | Soru | Durum |
+| ---- | ---- | ---- |
+| 1 | Tek cihazda 2-4 oyuncu hangi girdiyle oynar? Kontrolcü zorunlu mu, tablet/TV'ye yansıtma düşünülüyor mu? | Açık |
+| 2 | Tek oyuncuda dokunmatik şema (joystick + tuşlar) ve özel hareket / süper saldırı tuşları nasıl yerleşir? | Açık |
+| 3 | Tek oyuncuda diğer kahramanlar var mı (yapay zeka yoldaşı), yoksa tek kahraman mı? | Açık |
+| 4 | Motor: Godot 4.6 referans olarak repoda var ama henüz seçilmedi. | Açık, `/setup-engine` |
+| 5 | Para kazanma modeli (ücretli, reklam, uygulama içi satın alma)? | Açık |
+| 6 | Süper saldırı nasıl dolar (enerji çubuğu, ortak çubuk, bekleme süresi)? | Açık |
+| 7 | Çevrimiçi eşli oyun hangi aşamada (ilk sürüm sonrası mı)? | Açık |
